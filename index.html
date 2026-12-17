@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weiterbildung: администрирование и бухгалтерия в Берлине · Club Dialog</title><meta name="description" content="Курс повышения квалификации для специалистов с опытом в бухгалтерии, офисе, HR и проектах: 9 модулей, практика в немецкой компании, финансирование по Bildungsgutschein."><link rel="canonical" href="https://weiterbildung.club-dialog.de/">
+<link rel="alternate" hreflang="ru" href="https://weiterbildung.club-dialog.de/"><link rel="alternate" hreflang="de" href="https://weiterbildung.club-dialog.de/de.html">
+<style>body{margin:0}</style></head><body>
+<!-- ============================================================
+  Club Dialog · Weiterbildung — КОНФИГУРАЦИЯ ЛЕНДИНГА
+  Вставьте этот код в ОТДЕЛЬНЫЙ блок T123 ВЫШЕ основного блока.
+  Всё, что помечено TODO, нужно заполнить и согласовать перед публикацией.
+  null = сведение неизвестно → на странице показывается «Уточняется на консультации».
+============================================================ -->
+<script>
+window.CD_WEITERBILDUNG_CONFIG = {
+
+  /* Показывать на странице метку «Требует заполнения» у незаполненных полей.
+     Включено только для внутреннего просмотра. TODO: поставить false перед публикацией. */
+  showTodo: false,
+
+  /* ---------- Паспорт программы ---------- */
+  passport: {
+    start:     "Цикличный формат — подключиться можно в любой момент",
+    duration:  "Один модуль — 1 месяц",
+    format:    "Гибридный: онлайн, по желанию — очно",
+    schedule:  "С 9:00 до 16:00",
+    location:  "Онлайн; очно — Lindower Str. 18, 13347 Berlin",
+    german:    "От B1",
+    teachingLanguage: "немецкий",
+    certificate: "Сертификат государственного образца с вкладышем: модули, темы, количество часов",
+    funding:   "Bildungsgutschein (Jobcenter / Agentur für Arbeit), рассрочка, обучение через работодателя (QCG)",
+    price:     "Стоимость — по запросу"
+  },
+
+  /* Паспорт для немецкой версии страницы */
+  passport_de: {
+    start:     "Einstieg jederzeit – fortlaufendes Kursformat",
+    duration:  "Ein Modul – 1 Monat",
+    format:    "Hybrid: online, auf Wunsch in Präsenz",
+    schedule:  "9:00 bis 16:00 Uhr",
+    location:  "Online; in Präsenz – Lindower Str. 18, 13347 Berlin",
+    german:    "Ab B1",
+    teachingLanguage: "Deutsch",
+    certificate: "Zertifikat nach staatlichem Standard mit Anlage: Module, Themen, Stundenzahl",
+    funding:   "Bildungsgutschein (Jobcenter / Agentur für Arbeit), Ratenzahlung, Weiterbildung über den Arbeitgeber (QCG)",
+    price:     "Preis auf Anfrage"
+  },
+
+  /* Адреса русской и немецкой страниц для переключателя RU / DE.
+     Для Tilda впишите адреса страниц, напр. "/weiterbildung" и "/de/weiterbildung". */
+  langUrls: { ru: "./", de: "de.html" },
+
+  /* Ссылка на утверждённую PDF-программу. null — кнопка скрыта. */
+  programPdf: null, // TODO
+
+  /* ---------- Организация ---------- */
+  org: {
+    foundedYear: 1988, // TODO: подтвердить год основания (сейчас взят из «© 1988» старого сайта)
+    azav: {
+      certified: true,     // из старого сайта: «сертифицировано по AZAV (DAkkS)»
+      certifier: null,     // TODO: название сертифицирующей организации (fachkundige Stelle)
+      certificateNo: null, // TODO: номер сертификата
+      validUntil: null     // TODO: срок действия
+    }
+  },
+
+  /* ---------- Изображения ----------
+     base — адрес папки с картинками. Для Tilda загрузите файлы в Tilda
+     и впишите полные адреса в map (тогда base не нужен). */
+  images: {
+    base: "images/",
+    map: {
+      // "hero-1200.webp": "https://static.tildacdn.com/....webp"
+    }
+  },
+
+  /* ---------- Преподаватели (только реальные данные и фото с согласием) ----------
+     Пустой массив — блок скрыт. Пример элемента:
+     { name: "Имя Фамилия", role: "Преподаватель модуля 5", focus: "Office, Excel, Power BI",
+       experience: "12 лет в бухгалтерии в Германии", photo: "https://…/team-name-800.webp" } */
+  teachers: [],
+
+  /* ---------- Истории выпускников (только реальные, с согласием) ----------
+     Пустой массив — блок скрыт. Пример элемента:
+     { name: "Анна К.", role: "Sachbearbeiterin", before: "…", skills: "…", after: "…", photo: null } */
+  graduates: [],
+
+  /* ---------- Квиз ---------- */
+  quiz: {
+    passToForm: false // true — только при согласованной интеграции и правовом основании (DSGVO)
+  },
+
+  /* ---------- Форма заявки ----------
+     mode:
+       "hubspot"  — заявки уходят в форму HubSpot (Forms Submission API). Успех только при ответе 2xx.
+       "webhook"  — POST JSON на endpoint (CRM, Make, Zapier и т. п.).
+       "anchor"   — своя форма скрыта, кнопки ведут к нативной форме Tilda (anchor = "#recXXXXXX").
+       "fallback" — онлайн-отправка выключена; человек переходит по ссылке fallbackUrl. */
+  form: {
+    mode: "hubspot",
+    hubspot: {
+      region: "eu1",
+      portalId: "147926059",
+      formId: "c5cbf539-9d20-4362-be51-edfdfe55e10f",
+      timeProperty: "message" // свойство контакта HubSpot для «удобного времени»; null — поле скрыто
+    },
+    endpoint: null,
+    anchor: null,
+    fallbackUrl: "https://2g2kh7.share-eu1.hsforms.com/2xcv1OZ0gQ2K-Ue39_lXhDw", // резервная ссылка: форма HubSpot
+    privacyUrl: "https://www.club-dialog.de/datenschutz/"
+  },
+
+  /* ---------- Аналитика ----------
+     События отправляются в window.dataLayer только если enabled = true
+     и consent() вернула true. Персональные данные не передаются. */
+  analytics: {
+    enabled: false,
+    consent: function () {
+      // TODO: связать с вашим баннером согласия, напр.:
+      // return window.CookieConsent && window.CookieConsent.acceptedCategory("analytics");
+      return false;
+    }
+  },
+
+  /* Сохранять UTM-метки (sessionStorage) и передавать их с заявкой.
+     Включать только после согласования (DSGVO). */
+  utm: { store: false },
+
+  /* ---------- Контакты ---------- */
+  contacts: {
+    phone: "030 / 204 48 59", phoneHref: "tel:+49302044859",
+    fax: "030 / 204 46 10",
+    email: "info@club-dialog.de",
+    address: "Club Dialog e.V. · Lindower Str. 18 · 13347 Berlin",
+    telegram: "https://t.me/DialogKarrierezentrum",
+    instagram: "https://www.instagram.com/karriere_zentrum/",
+    facebook: "https://www.facebook.com/profile.php?id=61573712369566",
+    site: "https://www.club-dialog.de/de/",
+    impressum: "https://www.club-dialog.de/impressum-3/",
+    datenschutz: "https://www.club-dialog.de/datenschutz/",
+    checklist: "https://docs.google.com/document/d/1bWQKfoygmu5_ljQUl5N7lxtC78dxcaOwSIYCGRqZm_g/edit?usp=sharing"
+  }
+};
+</script>
+
+<!-- ============================================================
+  Club Dialog · Weiterbildung — ОСНОВНОЙ БЛОК (Tilda T123)
+  Все стили и скрипты изолированы внутри #cd-weiterbildung.
+  Данные редактируются в блоке конфигурации (cd-weiterbildung-config.html).
+============================================================ -->
+<style>@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/wix-madefor-display-cyrillic-600-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/wix-madefor-display-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/wix-madefor-display-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/wix-madefor-display-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/wix-madefor-display-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/wix-madefor-display-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/wix-madefor-display-cyrillic-800-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/wix-madefor-display-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Wix Madefor Display';font-style:normal;font-weight:800;font-display:swap;src:url(fonts/wix-madefor-display-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+<style>
+#cd-weiterbildung{
+ --cdw-paper:#FFFEF8;--cdw-cream:#FCFAE7;--cdw-ink:#13151C;--cdw-graphite:#20252C;
+ --cdw-teal:#599494;--cdw-teal-ink:#3E7474;--cdw-brick:#D2532D;--cdw-brick-ink:#B4431F;--cdw-yellow:#FAC746;
+ --cdw-mute:#50545C;--cdw-line:#E4DDC0;--cdw-dk-mute:#B8B5A8;--cdw-dk-line:#3A414C;
+ --cdw-s1:8px;--cdw-s2:16px;--cdw-s3:24px;--cdw-s4:32px;--cdw-s5:48px;--cdw-s6:64px;--cdw-s7:96px;
+ --cdw-hd:"Wix Madefor Display",Arial,sans-serif;--cdw-tx:"IBM Plex Sans",Arial,sans-serif;
+ --cdw-ease:cubic-bezier(.2,.7,.2,1);
+ background:var(--cdw-paper);color:var(--cdw-ink);font:400 clamp(16px,1.2vw,18px)/1.65 var(--cdw-tx);
+ -webkit-font-smoothing:antialiased;overflow-x:clip;position:relative;text-align:left}
+#cd-weiterbildung *,#cd-weiterbildung *::before,#cd-weiterbildung *::after{box-sizing:border-box;min-width:0}
+#cd-weiterbildung h1,#cd-weiterbildung h2,#cd-weiterbildung h3,#cd-weiterbildung h4{font-family:var(--cdw-hd);font-weight:700;margin:0;letter-spacing:-.02em;color:inherit}
+#cd-weiterbildung h1{font-size:clamp(32px,5vw,68px);line-height:1.04;font-weight:800}
+#cd-weiterbildung h2{font-size:clamp(28px,3.6vw,48px);line-height:1.08}
+#cd-weiterbildung h3{font-size:clamp(19px,1.7vw,24px);line-height:1.2;font-weight:600}
+#cd-weiterbildung p,#cd-weiterbildung ul,#cd-weiterbildung ol,#cd-weiterbildung dl,#cd-weiterbildung dd,#cd-weiterbildung figure{margin:0}
+#cd-weiterbildung a{color:inherit}
+#cd-weiterbildung img{display:block;max-width:100%;height:auto}
+#cd-weiterbildung button,#cd-weiterbildung input,#cd-weiterbildung select{font:inherit;color:inherit}
+#cd-weiterbildung [hidden]{display:none!important}
+#cd-weiterbildung .cdw-wrap{max-width:1360px;margin:0 auto;padding-inline:max(5vw,16px)}
+#cd-weiterbildung .cdw-sec{padding-block:clamp(64px,9vw,136px)}
+#cd-weiterbildung .cdw-alt{background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-dark{background:var(--cdw-graphite);color:var(--cdw-cream)}
+#cd-weiterbildung .cdw-lab{display:flex;align-items:center;gap:var(--cdw-s2);font:600 14px/1.3 var(--cdw-hd);color:var(--cdw-mute);margin-bottom:var(--cdw-s3)}
+#cd-weiterbildung .cdw-lab b{color:var(--cdw-brick-ink)}
+#cd-weiterbildung .cdw-lab::after{content:"";flex:1;max-width:120px;height:1px;background:var(--cdw-line)}
+#cd-weiterbildung .cdw-dark .cdw-lab{color:var(--cdw-dk-mute)}#cd-weiterbildung .cdw-dark .cdw-lab b{color:var(--cdw-yellow)}#cd-weiterbildung .cdw-dark .cdw-lab::after{background:var(--cdw-dk-line)}
+#cd-weiterbildung .cdw-lead{color:var(--cdw-mute);max-width:60ch;margin-top:var(--cdw-s3);font-size:clamp(17px,1.3vw,19px)}
+#cd-weiterbildung .cdw-dark .cdw-lead{color:var(--cdw-dk-mute)}
+#cd-weiterbildung .cdw-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--cdw-s4) var(--cdw-s6);align-items:end;margin-bottom:var(--cdw-s6)}
+#cd-weiterbildung .cdw-head .cdw-lead{margin:0}
+@media(max-width:900px){#cd-weiterbildung .cdw-head{grid-template-columns:minmax(0,1fr);margin-bottom:var(--cdw-s5)}}
+#cd-weiterbildung .cdw-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:12px 26px;background:var(--cdw-brick-ink);color:#FFFEF8;font:700 16px/1.2 var(--cdw-hd);text-decoration:none;border:0;cursor:pointer;text-align:center;transition:background .2s var(--cdw-ease)}
+#cd-weiterbildung .cdw-btn:hover{background:#963619}
+#cd-weiterbildung .cdw-btn svg{width:18px;height:18px;flex:none;transition:transform .2s var(--cdw-ease)}
+#cd-weiterbildung .cdw-btn:hover svg{transform:translateX(3px)}
+#cd-weiterbildung .cdw-btn-ln{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+#cd-weiterbildung .cdw-btn-ln:hover{background:var(--cdw-ink);color:var(--cdw-paper)}
+#cd-weiterbildung .cdw-dark .cdw-btn-ln:hover{background:var(--cdw-cream);color:var(--cdw-ink)}
+#cd-weiterbildung .cdw-btn[disabled]{opacity:.6;cursor:progress}
+#cd-weiterbildung .cdw-ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#cd-weiterbildung :focus-visible{outline:3px solid var(--cdw-brick-ink);outline-offset:3px}
+#cd-weiterbildung .cdw-dark :focus-visible{outline-color:var(--cdw-yellow)}
+#cd-weiterbildung .cdw-note{font-size:14px;color:var(--cdw-mute);line-height:1.5}
+#cd-weiterbildung .cdw-dark .cdw-note{color:var(--cdw-dk-mute)}
+#cd-weiterbildung .cdw-todo{display:inline-block;margin-left:8px;padding:2px 8px;background:var(--cdw-yellow);color:var(--cdw-ink);font:600 12px/1.4 var(--cdw-hd);vertical-align:middle}
+#cd-weiterbildung .cdw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#cd-weiterbildung *,#cd-weiterbildung *::before,#cd-weiterbildung *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div id="cd-weiterbildung" lang="ru">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="cdw-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="cdw-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+ <symbol id="cdw-i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="cdw-i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+ <symbol id="cdw-i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="1"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+ <symbol id="cdw-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></symbol>
+ <symbol id="cdw-i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M8 21h8M12 17v4"/></symbol>
+ <symbol id="cdw-i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+ <symbol id="cdw-i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+ <symbol id="cdw-i-lang" viewBox="0 0 24 24"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></symbol>
+ <symbol id="cdw-i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/></symbol>
+ <symbol id="cdw-i-euro" viewBox="0 0 24 24"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12a7.9 7.9 0 0 0 7.8 8 7.7 7.7 0 0 0 5.2-2"/></symbol>
+ <symbol id="cdw-i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="1"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></symbol>
+ <symbol id="cdw-i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+ <symbol id="cdw-i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+ <symbol id="cdw-i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+ <symbol id="cdw-i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></symbol>
+ <symbol id="cdw-i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></symbol>
+ <symbol id="cdw-i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="cdw-i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="m22 7-10 6L2 7"/></symbol>
+ <symbol id="cdw-i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<!-- ===== Навигация ===== -->
+<style>
+#cd-weiterbildung .cdw-top{position:sticky;top:0;z-index:40;background:rgba(255,254,248,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-top .cdw-wrap{display:flex;align-items:center;gap:var(--cdw-s3);min-height:68px}
+#cd-weiterbildung .cdw-logo{display:flex;align-items:center;gap:10px;font:700 18px var(--cdw-hd);text-decoration:none;flex:none}
+#cd-weiterbildung .cdw-logo svg{width:34px;height:34px}
+#cd-weiterbildung .cdw-nav{display:flex;flex-wrap:wrap;gap:4px var(--cdw-s3);margin-left:auto}
+#cd-weiterbildung .cdw-nav a{font-size:15px;text-decoration:none;padding:8px 0;border-bottom:1.5px solid transparent;white-space:nowrap}
+#cd-weiterbildung .cdw-nav a:hover,#cd-weiterbildung .cdw-nav a[aria-current=true]{border-bottom-color:var(--cdw-brick-ink)}
+#cd-weiterbildung .cdw-lang{display:flex;flex:none;border:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-lang a{display:grid;place-items:center;min-width:42px;min-height:40px;font:700 14px var(--cdw-hd);text-decoration:none}
+#cd-weiterbildung .cdw-lang a[aria-current=true]{background:var(--cdw-ink);color:var(--cdw-paper)}
+#cd-weiterbildung .cdw-lang a:not([aria-current=true]):hover{background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-top .cdw-btn{min-height:44px;padding:8px 18px;font-size:15px;flex:none}
+#cd-weiterbildung .cdw-burg{display:none;width:44px;height:44px;border:1.5px solid var(--cdw-ink);background:none;cursor:pointer;flex:none;place-items:center}
+#cd-weiterbildung .cdw-burg span{display:block;width:18px;height:1.5px;background:currentColor;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+#cd-weiterbildung .cdw-top.cdw-open .cdw-burg span{box-shadow:none;transform:rotate(45deg)}
+#cd-weiterbildung .cdw-top.cdw-open .cdw-burg span::after{content:"";display:block;width:18px;height:1.5px;background:currentColor;transform:rotate(-90deg)}
+@media(max-width:1180px){#cd-weiterbildung .cdw-nav{gap:4px var(--cdw-s2)}#cd-weiterbildung .cdw-nav a{font-size:14px}}
+@media(max-width:1023px){
+ #cd-weiterbildung .cdw-top .cdw-wrap{gap:10px}
+ #cd-weiterbildung.cdw-js .cdw-burg{display:grid}
+ #cd-weiterbildung.cdw-js .cdw-lang{margin-left:auto}
+ #cd-weiterbildung.cdw-js .cdw-nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--cdw-paper);border-bottom:1.5px solid var(--cdw-ink);padding:var(--cdw-s1) max(5vw,16px) var(--cdw-s3);max-height:calc(100vh - 68px);overflow-y:auto}
+ #cd-weiterbildung.cdw-js .cdw-top.cdw-open .cdw-nav{display:flex}
+ #cd-weiterbildung.cdw-js .cdw-nav a{font:700 19px var(--cdw-hd);padding:14px 0;border-bottom:1px solid var(--cdw-line)}
+ #cd-weiterbildung:not(.cdw-js) .cdw-top .cdw-wrap{flex-wrap:wrap;padding-block:8px}
+ #cd-weiterbildung:not(.cdw-js) .cdw-nav{order:3;width:100%;margin:0}
+}
+@media(max-width:380px){#cd-weiterbildung.cdw-js .cdw-top .cdw-btn{display:none}}
+@media(max-width:400px){#cd-weiterbildung .cdw-lang a{min-width:36px}#cd-weiterbildung .cdw-logo span{display:none}#cd-weiterbildung .cdw-top .cdw-btn{padding:8px 14px}}
+</style>
+<div class="cdw-top" data-cdw="top">
+ <div class="cdw-wrap">
+  <a class="cdw-logo" href="#cdw-hero" aria-label="Club Dialog — в начало страницы"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#D2532D"/><path d="M18 11h-4a9 9 0 0 0 0 18h4M22 11h4a9 9 0 0 1 0 18h-4" fill="none" stroke="#FCFAE7" stroke-width="3.4"/></svg><span>Club Dialog</span></a>
+  <nav class="cdw-nav" id="cdw-nav" aria-label="Разделы страницы">
+   <a href="#cdw-passport">О программе</a><a href="#cdw-careers">Профессии</a><a href="#cdw-modules">Модули</a><a href="#cdw-funding">Финансирование</a><a href="#cdw-guide">Ваучер</a><a href="#cdw-faq">Вопросы</a><a href="#cdw-contacts">Контакты</a>
+  </nav>
+  <div class="cdw-lang" role="group" aria-label="Язык / Sprache"><a href="index.html" hreflang="ru" lang="ru" data-cdw-lang="ru" aria-current="true">RU</a><a href="de.html" hreflang="de" lang="de" data-cdw-lang="de">DE</a></div>
+  <a class="cdw-btn" href="#cdw-form" data-cdw-cta="nav">Консультация</a>
+  <button class="cdw-burg" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="cdw-nav" data-cdw="burg"><span></span></button>
+ </div>
+</div>
+
+<!-- ===== 01 Hero ===== -->
+<style>
+#cd-weiterbildung .cdw-hero{padding-block:clamp(40px,6vw,96px) clamp(56px,7vw,112px)}
+#cd-weiterbildung .cdw-hero .cdw-wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--cdw-s5) var(--cdw-s6);align-items:start}
+#cd-weiterbildung .cdw-hero h1 span{display:block}
+#cd-weiterbildung .cdw-hero h1 span:nth-child(2){color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-sub{font:600 clamp(18px,1.6vw,22px)/1.35 var(--cdw-hd);margin-top:var(--cdw-s3)}
+#cd-weiterbildung .cdw-hero .cdw-lead{margin-top:var(--cdw-s2);max-width:52ch}
+#cd-weiterbildung .cdw-fund{display:flex;gap:var(--cdw-s2);align-items:flex-start;margin-top:var(--cdw-s4);padding:var(--cdw-s2) var(--cdw-s3);background:var(--cdw-cream);border-left:3px solid var(--cdw-teal-ink);max-width:560px}
+#cd-weiterbildung .cdw-fund b{font:800 26px/1 var(--cdw-hd);color:var(--cdw-teal-ink);flex:none}
+#cd-weiterbildung .cdw-fund p{font-size:15px;line-height:1.5}
+#cd-weiterbildung .cdw-cta{display:flex;flex-wrap:wrap;gap:var(--cdw-s2);margin-top:var(--cdw-s4)}
+#cd-weiterbildung .cdw-hero figure{position:relative}
+#cd-weiterbildung .cdw-hero img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:60% 35%;background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-hero figcaption{margin-top:var(--cdw-s1);font-size:13px;color:var(--cdw-mute);text-align:right}
+#cd-weiterbildung .cdw-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cdw-s2);margin-top:var(--cdw-s5);padding-top:var(--cdw-s3);border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-facts b{display:block;font:800 clamp(24px,2.6vw,36px)/1 var(--cdw-hd)}
+#cd-weiterbildung .cdw-facts span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--cdw-mute);hyphens:auto;-webkit-hyphens:auto}
+@media(max-width:1023px){#cd-weiterbildung .cdw-hero .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#cd-weiterbildung .cdw-cta .cdw-btn{flex:1 1 100%}#cd-weiterbildung .cdw-facts span{font-size:13px}}
+</style>
+<section class="cdw-hero" id="cdw-hero" aria-labelledby="cdw-h1">
+ <div class="cdw-wrap">
+  <div>
+   <p class="cdw-lab"><b>Weiterbildung</b> Club Dialog e.V. · Berlin</p>
+   <h1 id="cdw-h1"><span>Ваш опыт.</span> <span>Новые возможности.</span> <span>Карьера в Германии.</span></h1>
+   <p class="cdw-sub">Администрирование, бухгалтерский учёт и цифровые технологии</p>
+   <p class="cdw-lead">Курс повышения и адаптации квалификации для специалистов с опытом в бухгалтерии, офисе, HR и проектах и немецким от B1: 9 модулей, гарантированная практика в немецкой организации и сертификат государственного образца. Гибридный формат — онлайн или очно в Берлине, обучение на немецком, старт в любой момент.</p>
+   <div class="cdw-fund"><b>до 100%</b><p>Обучение можно пройти по Bildungsgutschein. Решение о финансировании принимают Jobcenter или Agentur für Arbeit.</p></div>
+   <div class="cdw-cta">
+    <a class="cdw-btn" href="#cdw-form" data-cdw-cta="hero">Получить бесплатную консультацию <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-arrow"/></svg></a>
+    <a class="cdw-btn cdw-btn-ln" href="#cdw-modules" data-cdw-cta="hero_program">Посмотреть программу</a>
+   </div>
+  </div>
+  <div>
+   <figure>
+    <img data-cdw-img="hero" src="images/hero-1200.webp" srcset="images/hero-800.webp 800w, images/hero-1200.webp 1200w, images/hero-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 48vw" width="1600" height="1200" fetchpriority="high" alt="Специалистка в очках работает за ноутбуком у большого окна в светлом офисе">
+    <figcaption>Иллюстративное изображение, создано с помощью ИИ</figcaption>
+   </figure>
+   <div class="cdw-facts">
+    <div><b data-cdw="since">с 1988</b><span>Club Dialog в Берлине</span></div>
+    <div><b>9</b><span>учебных модулей, включая практику</span></div>
+    <div><b>AZAV</b><span>сертифицированный учебный центр</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 02 Паспорт программы ===== -->
+<style>
+#cd-weiterbildung .cdw-pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-pass div{padding:var(--cdw-s3) var(--cdw-s3) var(--cdw-s3) 0;border-bottom:1px solid var(--cdw-line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px;align-content:start}
+#cd-weiterbildung .cdw-pass svg{grid-row:span 2;color:var(--cdw-teal-ink);margin-top:2px}
+#cd-weiterbildung .cdw-pass dt{font:600 14px/1.3 var(--cdw-hd);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-pass dd{font-size:16.5px;line-height:1.45}
+#cd-weiterbildung .cdw-pass dd.cdw-tbd{color:var(--cdw-mute);font-style:italic}
+#cd-weiterbildung .cdw-pdf{margin-top:var(--cdw-s4)}
+@media(max-width:1023px){#cd-weiterbildung .cdw-pass{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#cd-weiterbildung .cdw-pass{grid-template-columns:minmax(0,1fr)}#cd-weiterbildung .cdw-pass div{padding-right:0}}
+</style>
+<section class="cdw-sec cdw-alt" id="cdw-passport" aria-labelledby="cdw-h-pass">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>02</b> Паспорт программы</p><h2 id="cdw-h-pass">Программа коротко</h2></div><p class="cdw-lead">Ключевые параметры обучения. Остальные вопросы обсудим на бесплатной консультации.</p></div>
+  <dl class="cdw-pass">
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-cal"/></svg><dt>Старт</dt><dd data-cdw-pass="start">Цикличный формат — подключиться можно в любой момент</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-clock"/></svg><dt>Продолжительность</dt><dd data-cdw-pass="duration">Один модуль — 1 месяц</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-monitor"/></svg><dt>Формат</dt><dd data-cdw-pass="format">Гибридный: онлайн, по желанию — очно</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-grid"/></svg><dt>График занятий</dt><dd data-cdw-pass="schedule">С 9:00 до 16:00</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-pin"/></svg><dt>Место проведения</dt><dd data-cdw-pass="location">Онлайн; очно — Lindower Str. 18, 13347 Berlin</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-lang"/></svg><dt>Язык</dt><dd><span data-cdw-pass="german">От B1</span>. Обучение на немецком, при необходимости объясним на удобном для вас языке</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-award"/></svg><dt>Документ об окончании</dt><dd data-cdw-pass="certificate">Сертификат государственного образца с вкладышем: модули, темы, количество часов</dd></div>
+   <div><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-euro"/></svg><dt>Финансирование</dt><dd data-cdw-pass="funding">Bildungsgutschein (Jobcenter / Agentur für Arbeit), рассрочка, обучение через работодателя (QCG)</dd></div>
+  </dl>
+  <a class="cdw-btn cdw-btn-ln cdw-pdf" href="#" data-cdw="pdf" hidden target="_blank" rel="noopener">Скачать программу (PDF) <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-down"/></svg></a>
+ </div>
+</section>
+
+<!-- ===== 03 Для кого ===== -->
+<style>
+#cd-weiterbildung .cdw-aud{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cdw-s3)}
+#cd-weiterbildung .cdw-aud li{list-style:none;border-top:3px solid var(--cdw-teal-ink);padding-top:var(--cdw-s3);display:grid;gap:var(--cdw-s2);align-content:start}
+#cd-weiterbildung .cdw-aud li:nth-child(2){border-color:var(--cdw-yellow)}#cd-weiterbildung .cdw-aud li:nth-child(3){border-color:var(--cdw-brick-ink)}
+#cd-weiterbildung .cdw-aud b{font:800 15px var(--cdw-hd);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-aud p{font-size:17px}
+#cd-weiterbildung .cdw-aud em{font-style:normal;font-size:15px;color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-aud-cta{display:flex;flex-wrap:wrap;gap:var(--cdw-s3);align-items:center;justify-content:space-between;margin-top:var(--cdw-s5);padding:var(--cdw-s4);background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-aud-cta p{font:600 clamp(18px,1.6vw,22px)/1.35 var(--cdw-hd);max-width:38ch}
+@media(max-width:900px){#cd-weiterbildung .cdw-aud{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#cd-weiterbildung .cdw-aud-cta .cdw-btn{width:100%}}
+</style>
+<section class="cdw-sec" id="cdw-audience" aria-labelledby="cdw-h-aud">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>03</b> Для кого</p><h2 id="cdw-h-aud">Для кого эта программа</h2></div><p class="cdw-lead">Для специалистов с миграционным опытом, которые хотят применить свою квалификацию на немецком рынке труда.</p></div>
+  <ul class="cdw-aud">
+   <li><b>Ситуация 1</b><p>У вас за плечами опыт в бухгалтерии, управлении проектами, офис-менеджменте или HR, но непонятно, как применить его в Германии.</p><em>Программа показывает, как устроена работа в немецких организациях.</em></li>
+   <li><b>Ситуация 2</b><p>Вы пытаетесь разобраться в системе, но запутываетесь в бюрократии и сложных формулировках.</p><em>Отдельные модули — по праву, документообороту и деловой переписке.</em></li>
+   <li><b>Ситуация 3</b><p>Пока неуверенно чувствуете себя с немецким, а требования работодателей кажутся слишком высокими.</p><em>Обучение на немецком прокачивает профессиональный язык, а сложное при необходимости объясним на удобном для вас языке.</em></li>
+  </ul>
+  <div class="cdw-aud-cta"><p>Узнали себя? Обсудим вашу ситуацию на бесплатной консультации.</p><a class="cdw-btn" href="#cdw-form" data-cdw-cta="audience">Записаться на консультацию</a></div>
+ </div>
+</section>
+
+<!-- ===== 04 Карьерные направления ===== -->
+<style>
+#cd-weiterbildung .cdw-car{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--cdw-s4) var(--cdw-s3)}
+#cd-weiterbildung .cdw-car>article{grid-column:span 2;display:flex;flex-direction:column}
+#cd-weiterbildung .cdw-car>article:nth-child(-n+2){grid-column:span 3}
+#cd-weiterbildung .cdw-car .cdw-im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-car img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--cdw-ease)}
+#cd-weiterbildung .cdw-car article:hover img{transform:scale(1.03)}
+#cd-weiterbildung .cdw-car .cdw-n{position:absolute;left:0;top:0;background:var(--cdw-paper);font:700 14px var(--cdw-hd);padding:6px 12px}
+#cd-weiterbildung .cdw-car h3{margin-top:var(--cdw-s3)}
+#cd-weiterbildung .cdw-car .cdw-de{font-size:14px;color:var(--cdw-teal-ink);font-family:var(--cdw-hd);font-weight:600;margin-top:4px}
+#cd-weiterbildung .cdw-car article>p{margin-top:var(--cdw-s1);color:var(--cdw-mute);font-size:16px}
+#cd-weiterbildung .cdw-car details{margin-top:var(--cdw-s2);border-top:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-car summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:var(--cdw-s2);min-height:48px;font:600 15px var(--cdw-hd)}
+#cd-weiterbildung .cdw-car summary::-webkit-details-marker{display:none}
+#cd-weiterbildung .cdw-car summary svg{transition:transform .25s var(--cdw-ease)}
+#cd-weiterbildung .cdw-car details[open] summary svg{transform:rotate(45deg)}
+#cd-weiterbildung .cdw-car h4{font:600 14px var(--cdw-hd);color:var(--cdw-mute);margin:var(--cdw-s1) 0 6px}
+#cd-weiterbildung .cdw-car ul{padding-left:18px;font-size:15.5px;line-height:1.5;display:grid;gap:4px}
+#cd-weiterbildung .cdw-mods{display:flex;flex-wrap:wrap;gap:6px;padding:0!important;list-style:none}
+#cd-weiterbildung .cdw-mods a{display:inline-block;padding:4px 10px;border:1px solid var(--cdw-line);font:600 13px/1.4 var(--cdw-hd);text-decoration:none;background:var(--cdw-paper)}
+#cd-weiterbildung .cdw-mods a:hover{border-color:var(--cdw-teal-ink)}
+@media(max-width:1023px){#cd-weiterbildung .cdw-car{grid-template-columns:repeat(2,minmax(0,1fr))}#cd-weiterbildung .cdw-car>article,#cd-weiterbildung .cdw-car>article:nth-child(-n+2){grid-column:span 1}#cd-weiterbildung .cdw-car>article:last-child{grid-column:1/-1}}
+@media(max-width:600px){#cd-weiterbildung .cdw-car{grid-template-columns:minmax(0,1fr);gap:var(--cdw-s5)}}
+</style>
+<section class="cdw-sec cdw-alt" id="cdw-careers" aria-labelledby="cdw-h-car">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>04</b> Карьерные направления</p><h2 id="cdw-h-car">Пять возможных карьерных путей</h2></div><p class="cdw-lead">Программа готовит к задачам, востребованным в немецких офисах. Направления — это возможные карьерные пути: курс не присваивает профессиональную квалификацию и не гарантирует трудоустройство.</p></div>
+  <div class="cdw-car">
+   <article>
+    <div class="cdw-im"><span class="cdw-n">01</span><img data-cdw-img="office" src="images/office-1200.webp" srcset="images/office-600.webp 600w, images/office-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 45vw" width="1200" height="900" loading="lazy" decoding="async" alt="Ноутбук с офисным дашбордом на рабочем столе, за окном берлинская телебашня"></div>
+    <h3>Офис-менеджер</h3><p class="cdw-de">Office Management</p>
+    <p>Организация офиса, коммуникация и документы.</p>
+    <details data-cdw-career="office"><summary>Задачи и модули <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary>
+     <h4>Примеры задач</h4><ul><li>Деловая переписка и e-mail</li><li>Календари и встречи в Outlook и Teams</li><li>Документы, хранение и архив</li></ul>
+     <h4>Связанные модули</h4><ul class="cdw-mods"><li><a href="#cdw-m5">5 · ПК и цифровые навыки</a></li><li><a href="#cdw-m2">2 · Коммерческие знания</a></li><li><a href="#cdw-m7">7 · Делопроизводство I</a></li><li><a href="#cdw-m4">4 · Безопасность</a></li></ul>
+    </details>
+   </article>
+   <article>
+    <div class="cdw-im"><span class="cdw-n">02</span><img data-cdw-img="projects" src="images/projects-1200.webp" srcset="images/projects-600.webp 600w, images/projects-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 45vw" width="1200" height="900" loading="lazy" decoding="async" alt="Координатор проекта обсуждает с коллегами план на доске с этапами проекта"></div>
+    <h3>Ассистент / координатор проектов</h3><p class="cdw-de">Projektassistenz / Projektkoordination</p>
+    <p>Планирование, сроки, ресурсы и коммуникация в проекте.</p>
+    <details data-cdw-career="projects"><summary>Задачи и модули <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary>
+     <h4>Примеры задач</h4><ul><li>План проекта и контроль сроков</li><li>Учёт ресурсов и бюджета</li><li>Протоколы, отчёты и проектная документация</li></ul>
+     <h4>Связанные модули</h4><ul class="cdw-mods"><li><a href="#cdw-m1">1 · Управление проектами</a></li><li><a href="#cdw-m5">5 · ПК и цифровые навыки</a></li><li><a href="#cdw-m6">6 · ИИ в офисе</a></li><li><a href="#cdw-m3">3 · Право</a></li></ul>
+    </details>
+   </article>
+   <article>
+    <div class="cdw-im"><span class="cdw-n">03</span><img data-cdw-img="hr" src="images/hr-1200.webp" srcset="images/hr-600.webp 600w, images/hr-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 30vw" width="1200" height="900" loading="lazy" decoding="async" alt="HR-специалистка в очках с резюме в руках проводит собеседование с кандидаткой"></div>
+    <h3>Ассистент по персоналу</h3><p class="cdw-de">Personalassistenz</p>
+    <p>Кадровые процессы, собеседования, трудовое право.</p>
+    <details data-cdw-career="hr"><summary>Задачи и модули <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary>
+     <h4>Примеры задач</h4><ul><li>Подготовка собеседований</li><li>Кадровые документы</li><li>Соблюдение трудового права и защиты данных</li></ul>
+     <h4>Связанные модули</h4><ul class="cdw-mods"><li><a href="#cdw-m4">4 · Трудовое право</a></li><li><a href="#cdw-m2">2 · Коммерческие знания</a></li><li><a href="#cdw-m3">3 · Право</a></li><li><a href="#cdw-m5">5 · ПК</a></li></ul>
+    </details>
+   </article>
+   <article>
+    <div class="cdw-im"><span class="cdw-n">04</span><img data-cdw-img="accounting" src="images/accounting-1200.webp" srcset="images/accounting-600.webp 600w, images/accounting-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1023px) 50vw, 30vw" width="1200" height="900" loading="lazy" decoding="async" alt="Рабочий стол бухгалтера: ноутбук с таблицами и графиками, калькулятор, финансовые отчёты и очки"></div>
+    <h3>Ассистент бухгалтера</h3><p class="cdw-de">Buchhaltungsassistenz</p>
+    <p>Первичные документы, учёт доходов и расходов, отчётность.</p>
+    <details data-cdw-career="accounting"><summary>Задачи и модули <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary>
+     <h4>Примеры задач</h4><ul><li>Учёт и проверка первичных документов</li><li>Расчёт прибыли и расходов (EÜR)</li><li>Счета и подготовка данных для налоговой</li></ul>
+     <h4>Связанные модули</h4><ul class="cdw-mods"><li><a href="#cdw-m7">7 · Делопроизводство I</a></li><li><a href="#cdw-m8">8 · Делопроизводство II</a></li><li><a href="#cdw-m2">2 · Коммерческие знания</a></li></ul>
+    </details>
+   </article>
+   <article>
+    <div class="cdw-im"><span class="cdw-n">05</span><img data-cdw-img="sachbearbeitung" src="images/sachbearbeitung-1200.webp" srcset="images/sachbearbeitung-600.webp 600w, images/sachbearbeitung-1200.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1023px) 100vw, 30vw" width="1200" height="900" loading="lazy" decoding="async" alt="Аккуратный рабочий стол с ноутбуком, документами, калькулятором и блокнотом"></div>
+    <h3>Специалист по делопроизводству</h3><p class="cdw-de">Sachbearbeitung</p>
+    <p>Электронный документооборот и административные задачи.</p>
+    <details data-cdw-career="sachbearbeitung"><summary>Задачи и модули <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary>
+     <h4>Примеры задач</h4><ul><li>Обработка заявок и документов</li><li>Электронный архив и документооборот</li><li>Переписка с клиентами и ведомствами</li></ul>
+     <h4>Связанные модули</h4><ul class="cdw-mods"><li><a href="#cdw-m7">7 · Делопроизводство I</a></li><li><a href="#cdw-m5">5 · ПК</a></li><li><a href="#cdw-m3">3 · Право</a></li><li><a href="#cdw-m4">4 · Защита данных</a></li></ul>
+    </details>
+   </article>
+  </div>
+  <p class="cdw-note" style="margin-top:var(--cdw-s4)">Фотографии — иллюстративные изображения, созданные с помощью ИИ.</p>
+ </div>
+</section>
+
+<!-- ===== 05 Квиз ===== -->
+<style>
+#cd-weiterbildung .cdw-quiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--cdw-s5) var(--cdw-s6);align-items:start}
+#cd-weiterbildung .cdw-qbox{border:1.5px solid var(--cdw-ink);padding:clamp(20px,3vw,40px);background:var(--cdw-paper)}
+#cd-weiterbildung .cdw-qprog{display:flex;align-items:center;gap:var(--cdw-s2);margin-bottom:var(--cdw-s3);font:600 14px var(--cdw-hd);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-qbar{flex:1;height:4px;background:var(--cdw-line)}
+#cd-weiterbildung .cdw-qbar i{display:block;height:100%;width:0;background:var(--cdw-brick-ink);transition:width .3s var(--cdw-ease)}
+#cd-weiterbildung .cdw-qbox fieldset{border:0;margin:0;padding:0}
+#cd-weiterbildung .cdw-qbox legend{font:600 clamp(19px,1.7vw,24px)/1.25 var(--cdw-hd);margin-bottom:var(--cdw-s3);padding:0}
+#cd-weiterbildung .cdw-opts{display:grid;gap:var(--cdw-s1)}
+#cd-weiterbildung .cdw-opts label{display:flex;gap:12px;align-items:center;min-height:52px;padding:10px 16px;border:1px solid var(--cdw-line);cursor:pointer;transition:border-color .2s,background .2s;font-size:16px;line-height:1.35}
+#cd-weiterbildung .cdw-opts label:hover{border-color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-opts input{width:20px;height:20px;accent-color:var(--cdw-teal-ink);flex:none;margin:0}
+#cd-weiterbildung .cdw-opts label:has(input:checked){border-color:var(--cdw-teal-ink);background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-qnav{display:flex;justify-content:space-between;gap:var(--cdw-s2);margin-top:var(--cdw-s4)}
+#cd-weiterbildung .cdw-qerr{color:var(--cdw-brick-ink);font-size:15px;margin-top:var(--cdw-s2);min-height:1.5em}
+#cd-weiterbildung .cdw-qres h3{font-size:clamp(22px,2vw,28px)}
+#cd-weiterbildung .cdw-qres dl{display:grid;gap:var(--cdw-s3);margin-top:var(--cdw-s3)}
+#cd-weiterbildung .cdw-qres dt{font:600 14px var(--cdw-hd);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-qres dd{font-size:16.5px;margin-top:4px}
+#cd-weiterbildung .cdw-qres .cdw-warn{margin-top:var(--cdw-s3);padding:var(--cdw-s2);background:var(--cdw-cream);font-size:14.5px;line-height:1.5;border-left:3px solid var(--cdw-yellow)}
+#cd-weiterbildung .cdw-qres .cdw-cta{margin-top:var(--cdw-s3)}
+@media(max-width:900px){#cd-weiterbildung .cdw-quiz{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#cd-weiterbildung .cdw-qnav .cdw-btn{flex:1;padding-inline:12px}}
+</style>
+<section class="cdw-sec" id="cdw-quiz" aria-labelledby="cdw-h-quiz">
+ <div class="cdw-wrap cdw-quiz">
+  <div><p class="cdw-lab"><b>05</b> Карьерный тест</p><h2 id="cdw-h-quiz">Какое направление вам ближе?</h2><p class="cdw-lead">Пять вопросов, около минуты. Результат предварительный: он не подтверждает право на финансирование или зачисление — это обсуждается на консультации.</p></div>
+  <div class="cdw-qbox">
+   <noscript><p>Тест работает при включённом JavaScript. Вы можете сразу <a href="#cdw-form">записаться на бесплатную консультацию</a>.</p></noscript>
+   <form data-cdw="quiz" hidden novalidate aria-describedby="cdw-qstatus">
+    <div class="cdw-qprog"><span id="cdw-qstatus" aria-live="polite">Вопрос 1 из 5</span><span class="cdw-qbar" aria-hidden="true"><i data-cdw="qbar"></i></span></div>
+    <fieldset data-cdw-step="0"><legend>1. Где у вас профессиональный опыт?</legend><div class="cdw-opts">
+     <label><input type="radio" name="exp" value="accounting">Бухгалтерия, финансы</label>
+     <label><input type="radio" name="exp" value="office">Офис, администрирование, секретариат</label>
+     <label><input type="radio" name="exp" value="hr">HR, кадры</label>
+     <label><input type="radio" name="exp" value="projects">Управление проектами</label>
+     <label><input type="radio" name="exp" value="sales">Продажи, коммерция, клиентский сервис</label>
+     <label><input type="radio" name="exp" value="other">Другое</label></div></fieldset>
+    <fieldset data-cdw-step="1" hidden><legend>2. Ваш уровень немецкого языка?</legend><div class="cdw-opts">
+     <label><input type="radio" name="de" value="a">A1–A2</label><label><input type="radio" name="de" value="b1">B1</label><label><input type="radio" name="de" value="b2">B2</label><label><input type="radio" name="de" value="c">C1 и выше</label><label><input type="radio" name="de" value="unknown">Не знаю</label></div></fieldset>
+    <fieldset data-cdw-step="2" hidden><legend>3. Ваш текущий статус занятости?</legend><div class="cdw-opts">
+     <label><input type="radio" name="status" value="seeking">Ищу работу / состою на учёте в Jobcenter или Agentur für Arbeit</label>
+     <label><input type="radio" name="status" value="employed">Работаю</label>
+     <label><input type="radio" name="status" value="other">Другое</label></div></fieldset>
+    <fieldset data-cdw-step="3" hidden><legend>4. Какая у вас карьерная цель?</legend><div class="cdw-opts">
+     <label><input type="radio" name="goal" value="job">Найти работу в немецком офисе</label>
+     <label><input type="radio" name="goal" value="change">Сменить сферу деятельности</label>
+     <label><input type="radio" name="goal" value="grow">Повысить квалификацию на текущей работе</label>
+     <label><input type="radio" name="goal" value="unsure">Пока не определился(-ась)</label></div></fieldset>
+    <fieldset data-cdw-step="4" hidden><legend>5. Какой способ финансирования вам интересен?</legend><div class="cdw-opts">
+     <label><input type="radio" name="fund" value="voucher">Bildungsgutschein</label>
+     <label><input type="radio" name="fund" value="self">Самостоятельная оплата / рассрочка</label>
+     <label><input type="radio" name="fund" value="employer">Через работодателя</label>
+     <label><input type="radio" name="fund" value="unknown">Пока не знаю</label></div></fieldset>
+    <p class="cdw-qerr" data-cdw="qerr" role="alert"></p>
+    <div class="cdw-qnav"><button type="button" class="cdw-btn cdw-btn-ln" data-cdw="qback" disabled>Назад</button><button type="button" class="cdw-btn" data-cdw="qnext">Далее</button></div>
+   </form>
+   <div class="cdw-qres" data-cdw="qres" hidden tabindex="-1">
+    <p class="cdw-lab"><b>Ваш предварительный результат</b></p>
+    <h3 data-cdw="qtitle"></h3>
+    <dl><div><dt>Подходящие направления</dt><dd data-cdw="qdir"></dd></div><div><dt>Финансирование</dt><dd data-cdw="qfund"></dd></div><div><dt>Немецкий язык</dt><dd data-cdw="qlang"></dd></div></dl>
+    <p class="cdw-warn">Это ориентир, а не решение. Право на Bildungsgutschein определяют Jobcenter или Agentur für Arbeit, условия зачисления — Club Dialog на консультации.</p>
+    <div class="cdw-cta"><a class="cdw-btn" href="#cdw-form" data-cdw-cta="quiz_result">Обсудить результат на консультации</a><button type="button" class="cdw-btn cdw-btn-ln" data-cdw="qrestart">Пройти заново</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 06 Программа ===== -->
+<style>
+#cd-weiterbildung .cdw-prog{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+#cd-weiterbildung .cdw-tabs{display:none}
+#cd-weiterbildung .cdw-mod{border-bottom:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-mod:first-child{border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-mod>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:60px minmax(0,1fr) 28px;gap:var(--cdw-s2);align-items:center;padding:var(--cdw-s3) 0;min-height:56px}
+#cd-weiterbildung .cdw-mod>summary::-webkit-details-marker{display:none}
+#cd-weiterbildung .cdw-mod .cdw-mn{font:800 clamp(26px,2.6vw,36px)/1 var(--cdw-hd);color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-mod>summary svg{transition:transform .25s var(--cdw-ease)}
+#cd-weiterbildung .cdw-mod[open]>summary svg{transform:rotate(45deg)}
+#cd-weiterbildung .cdw-mbody{padding:0 0 var(--cdw-s4) calc(60px + var(--cdw-s2));display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--cdw-s3) var(--cdw-s5)}
+#cd-weiterbildung .cdw-mbody ul{list-style:none;padding:0;display:grid;gap:var(--cdw-s2)}
+#cd-weiterbildung .cdw-mbody li b{display:block;font:600 16px/1.35 var(--cdw-hd)}
+#cd-weiterbildung .cdw-mbody li span{display:block;color:var(--cdw-mute);font-size:15px;line-height:1.5;margin-top:2px}
+#cd-weiterbildung .cdw-res{background:var(--cdw-cream);padding:var(--cdw-s3);border-left:3px solid var(--cdw-teal-ink);align-self:start}
+#cd-weiterbildung .cdw-res b{display:block;font:600 14px var(--cdw-hd);color:var(--cdw-teal-ink);margin-bottom:6px}
+#cd-weiterbildung .cdw-res p{font-size:16px;line-height:1.5}
+@media(max-width:767px){#cd-weiterbildung .cdw-mod>summary{grid-template-columns:44px minmax(0,1fr) 24px}#cd-weiterbildung .cdw-mbody{grid-template-columns:minmax(0,1fr);padding-left:0}}
+/* Вкладки на десктопе (включаются скриптом) */
+@media(min-width:1024px){
+ #cd-weiterbildung.cdw-js .cdw-prog.cdw-tabbed{grid-template-columns:minmax(0,.85fr) minmax(0,1.6fr);gap:var(--cdw-s5)}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-tabs{display:grid;align-content:start;border-top:1.5px solid var(--cdw-ink)}
+ #cd-weiterbildung.cdw-js .cdw-tabs button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--cdw-line);padding:14px 12px 14px 0;cursor:pointer;min-height:56px;font:600 16px/1.3 var(--cdw-hd);transition:background .2s,padding .2s}
+ #cd-weiterbildung.cdw-js .cdw-tabs button span{font:800 22px var(--cdw-hd);color:var(--cdw-teal-ink)}
+ #cd-weiterbildung.cdw-js .cdw-tabs button:hover{background:var(--cdw-cream)}
+ #cd-weiterbildung.cdw-js .cdw-tabs button[aria-selected=true]{background:var(--cdw-graphite);color:var(--cdw-cream);padding-left:12px}
+ #cd-weiterbildung.cdw-js .cdw-tabs button[aria-selected=true] span{color:var(--cdw-yellow)}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-mod{border:0}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-mod>summary{pointer-events:none;padding-top:0;border-bottom:1.5px solid var(--cdw-ink);margin-bottom:var(--cdw-s4)}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-mod>summary svg{display:none}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-mod>summary h3{font-size:clamp(22px,2vw,30px)}
+ #cd-weiterbildung.cdw-js .cdw-tabbed .cdw-mbody{padding-left:0}
+}
+</style>
+<section class="cdw-sec cdw-alt" id="cdw-modules" aria-labelledby="cdw-h-mod">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>06</b> Программа обучения</p><h2 id="cdw-h-mod">9 модулей</h2></div><p class="cdw-lead">Через практические задания вы изучите основы финансов, проектной деятельности и эффективного общения. У каждого модуля — практический результат.</p></div>
+  <div class="cdw-prog" data-cdw="prog">
+   <div class="cdw-tabs" role="tablist" aria-label="Модули программы" data-cdw="tabs"></div>
+   <div data-cdw="mods">
+    <details class="cdw-mod" id="cdw-m1" open><summary><span class="cdw-mn">01</span><h3>Основы управления проектами</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Введение в управление проектами</b><span>Основы и жизненный цикл проекта</span></li><li><b>Планирование проекта</b><span>SMART-цели, структура (PSP), ресурсы</span></li><li><b>Управление и контроль</b><span>Этапы, бюджет, сроки</span></li><li><b>Управление рисками</b><span>Анализ, оценка, стратегии</span></li><li><b>Коммуникация в проекте</b><span>Методы, конфликты, лидерство</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы составите план проекта: цели по SMART, структуру работ, ресурсы, бюджет, сроки и оценку рисков.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m2"><summary><span class="cdw-mn">02</span><h3>Профессиональные знания для коммерческих профессий</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Коммерческие профессии</b><span>Введение, ключевые компетенции; основы бухгалтерии и учёта; баланс и бухгалтерские записи; практические примеры</span></li><li><b>Коммуникация и переговоры</b><span>Методы общения и ведение переговоров; ролевые игры: переговоры, клиентский сервис</span></li><li><b>Управление и оптимизация</b><span>Основы менеджмента, маркетинг, HR; бизнес-план, финансирование, кризис-менеджмент; практические кейсы, ролевые игры</span></li><li><b>Практическое применение</b><span>Углубление знаний, работа с реальными задачами</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы сможете делать базовые бухгалтерские записи, вести деловые переговоры и разбирать бизнес-кейсы.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m3"><summary><span class="cdw-mn">03</span><h3>Юридические основы для коммерческой деятельности</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Заключение договоров</b><span>Виды, оформление, ключевые условия</span></li><li><b>Расторжение договоров</b><span>Виды, сроки, правовые рамки</span></li><li><b>Сроки и регламентация</b><span>Договорные сроки, исковая давность</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы сможете проверить ключевые условия договора, сроки расторжения и исковой давности.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m4"><summary><span class="cdw-mn">04</span><h3>Трудовая и информационная безопасность</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Основы трудового права</b><span>Права и обязанности работников и работодателей; охрана труда и правила рабочего времени</span></li><li><b>Безопасность данных</b><span>Регламент по защите данных; меры информационной безопасности; работа с конфиденциальной информацией</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы будете знать права и обязанности сторон трудовых отношений и правила работы с персональными и конфиденциальными данными.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m5"><summary><span class="cdw-mn">05</span><h3>ПК и цифровые навыки</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Оптимизация Windows</b><span>Настройки системы, резервное копирование и восстановление данных</span></li><li><b>Углублённое использование Office</b><span>Word: письма, стили, шаблоны; Excel: сводные таблицы, формулы, анализ; PowerPoint: профессиональные презентации</span></li><li><b>Деловая переписка</b><span>Создание и форматирование писем и e-mail, стандарты деловой переписки</span></li><li><b>Microsoft Outlook</b><span>Организация почты, календаря и задач</span></li><li><b>Microsoft Teams и Zoom</b><span>Командная работа в Teams, видеоконференции в Zoom</span></li><li><b>Проектная документация</b><span>Методы составления документации и отчётов</span></li><li><b>Социальные сети</b><span>LinkedIn, Xing, сетевое взаимодействие для бизнеса</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы уверенно работаете в Word, Excel, PowerPoint, Outlook, Teams и Zoom, оформляете деловые письма и отчёты.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m6"><summary><span class="cdw-mn">06</span><h3>Применение искусственного интеллекта в офисе</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Введение в ИИ (KI)</b><span>Основные понятия и принципы работы, области применения</span></li><li><b>Приложения KI в офисе</b><span>Автоматизация рутинных задач; Microsoft Power BI, Tableau; информационные панели и визуализация данных; прогнозные модели продаж и финансов; чат-боты и виртуальные помощники; практическое применение инструментов KI</span></li><li><b>Безопасность при использовании KI</b><span>Анализ, распознавание текста и обработка речи; вопросы безопасности KI в корпоративной среде</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы сможете автоматизировать рутинные задачи, построить дашборд в Power BI или Tableau и безопасно использовать ИИ-инструменты.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m7"><summary><span class="cdw-mn">07</span><h3>Основы коммерции и делопроизводства. Часть I</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Бухгалтерский учёт</b><span>Структура и организация</span></li><li><b>Управление документацией</b><span>Виды деловой документации; хранение и архивирование; электронное управление документами</span></li><li><b>Расчёт прибыли и расходов (EÜR)</b><span>Основы EÜR, программы для EÜR, учёт доходов и расходов</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы сможете организовать документооборот и архив и вести учёт доходов и расходов по EÜR.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m8"><summary><span class="cdw-mn">08</span><h3>Основы коммерции и делопроизводства. Часть II</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Коммерческая терминология</b><span>Основные понятия и определения; торговое и налоговое право</span></li><li><b>Углублённый EÜR</b><span>Амортизация; учёт персонала; управление клиентами; от предложения к счёту и финальному расчёту; ежемесячные задачи для налоговой; годовая отчётность и налоговая декларация</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы сможете провести цикл от предложения до счёта, учесть амортизацию и подготовить данные для налоговой отчётности.</p></div></div></details>
+    <details class="cdw-mod" id="cdw-m9"><summary><span class="cdw-mn">09</span><h3>Практика</h3><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-mbody"><ul>
+     <li><b>Производственная практика</b><span>Гарантированное прохождение практики в немецкой организации на реальных задачах</span></li></ul>
+     <div class="cdw-res"><b>Практический результат</b><p>Вы примените знания в немецкой организации и разберётесь в её рабочих процессах и документах.</p></div></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 07 Digital Office & AI ===== -->
+<style>
+#cd-weiterbildung .cdw-dig .cdw-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:var(--cdw-s5) var(--cdw-s6);align-items:start}
+#cd-weiterbildung .cdw-comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cdw-s3);margin-top:var(--cdw-s5);list-style:none;padding:0}
+#cd-weiterbildung .cdw-comp li{border-top:1px solid var(--cdw-dk-line);padding-top:var(--cdw-s2);display:grid;gap:6px}
+#cd-weiterbildung .cdw-comp svg{color:var(--cdw-yellow)}
+#cd-weiterbildung .cdw-comp b{font:600 16px/1.3 var(--cdw-hd)}
+#cd-weiterbildung .cdw-comp span{font-size:14.5px;line-height:1.45;color:var(--cdw-dk-mute)}
+#cd-weiterbildung .cdw-dtabs{display:flex;flex-wrap:wrap;gap:var(--cdw-s1);margin-bottom:var(--cdw-s3)}
+#cd-weiterbildung .cdw-dtabs button{min-height:44px;padding:8px 18px;border:1.5px solid #5A626E;background:none;color:inherit;font:600 15px var(--cdw-hd);cursor:pointer}
+#cd-weiterbildung .cdw-dtabs button[aria-selected=true]{background:var(--cdw-cream);color:var(--cdw-ink);border-color:var(--cdw-cream)}
+#cd-weiterbildung .cdw-mac{container-type:inline-size;padding-inline:5%}
+#cd-weiterbildung .cdw-lap{font-size:1.55cqw}
+#cd-weiterbildung .cdw-frame{padding:.32em;border-radius:1.4em 1.4em .5em .5em;background:linear-gradient(180deg,#dfe2e6,#a7abb2)}
+#cd-weiterbildung .cdw-bezel{position:relative;background:#06070a;border-radius:1.15em 1.15em .3em .3em;padding:1.1em 1.1em 1.5em;aspect-ratio:16/10.4}
+#cd-weiterbildung .cdw-scr{height:100%;background:#FFFEF8;color:#13151C;display:grid;grid-template-rows:2.4em minmax(0,1fr);overflow:hidden}
+#cd-weiterbildung .cdw-tb{display:flex;align-items:center;gap:.5em;padding:0 1.1em;background:#f1eedc;border-bottom:1px solid #e6e0c4;font-size:1em;color:#50545c}
+#cd-weiterbildung .cdw-tb em{margin-left:auto;font-style:normal;background:#FAC746;color:#13151C;padding:.1em .6em;font-weight:600}
+#cd-weiterbildung .cdw-dash{padding:1.3em 1.6em;display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:1em;min-height:0}
+#cd-weiterbildung .cdw-dash .cdw-dt{font:800 1.7em/1.1 var(--cdw-hd)}
+#cd-weiterbildung .cdw-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em}
+#cd-weiterbildung .cdw-kp div{background:#FCFAE7;border:1px solid #e6e0c4;padding:.7em .9em}
+#cd-weiterbildung .cdw-kp b{display:block;font:800 1.8em/1.1 var(--cdw-hd)}
+#cd-weiterbildung .cdw-kp span{font-size:1.05em;color:#50545c}
+#cd-weiterbildung .cdw-ch{display:flex;align-items:flex-end;gap:.7em;border-bottom:.12em solid #13151C;min-height:0}
+#cd-weiterbildung .cdw-ch i{flex:1;background:#599494;height:var(--h,50%);transition:height .4s var(--cdw-ease)}
+#cd-weiterbildung .cdw-ch i:nth-child(4n){background:#FAC746}#cd-weiterbildung .cdw-ch i:last-child{background:#D2532D}
+#cd-weiterbildung .cdw-hinge{height:.55em;margin:0 .9em;background:linear-gradient(180deg,#2b2e33,#9ea3aa)}
+#cd-weiterbildung .cdw-deck{width:108%;margin-left:-4%;height:1.6em;background:linear-gradient(180deg,#f3f4f6,#b8bcc3 75%,#8e939a);border-radius:.2em .2em 2.2em 2.2em/.2em .2em 1.6em 1.6em}
+#cd-weiterbildung .cdw-dig .cdw-note{margin-top:var(--cdw-s3);text-align:center}
+#cd-weiterbildung .cdw-sr-table{margin-top:var(--cdw-s2)}
+@media(max-width:1023px){#cd-weiterbildung .cdw-dig .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){#cd-weiterbildung .cdw-comp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cdw-sec cdw-dark cdw-dig" id="cdw-digital" aria-labelledby="cdw-h-dig">
+ <div class="cdw-wrap">
+  <div>
+   <p class="cdw-lab"><b>07</b> Digital Office &amp; AI</p>
+   <h2 id="cdw-h-dig">Цифровые навыки, которые ждут в немецком офисе</h2>
+   <p class="cdw-lead">Модули 5 и 6 посвящены цифровым компетенциям: от продвинутого Office до аналитики данных и ИИ-инструментов.</p>
+   <ul class="cdw-comp">
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-cpu"/></svg><b>ИИ в офисе</b><span>Чат-боты, виртуальные помощники, распознавание текста и речи</span></li>
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-flow"/></svg><b>Автоматизация процессов</b><span>Рутинные задачи — быстрее и с меньшим числом ошибок</span></li>
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-chart"/></svg><b>Аналитика данных</b><span>Excel: сводные таблицы, формулы, анализ; прогнозные модели</span></li>
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-grid"/></svg><b>Power BI и Tableau</b><span>Визуализация данных и информационные панели</span></li>
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-monitor"/></svg><b>Интерактивные дашборды</b><span>Показатели продаж, расходов и проектов на одном экране</span></li>
+    <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-file"/></svg><b>Цифровая документация</b><span>Электронный документооборот, архив, проектные отчёты</span></li>
+   </ul>
+  </div>
+  <div>
+   <div class="cdw-dtabs" role="tablist" aria-label="Показатель демо-дашборда" data-cdw="dtabs" hidden>
+    <button type="button" role="tab" aria-selected="true" aria-controls="cdw-dpanel" data-k="0">Продажи</button><button type="button" role="tab" aria-selected="false" aria-controls="cdw-dpanel" data-k="1" tabindex="-1">Расходы</button><button type="button" role="tab" aria-selected="false" aria-controls="cdw-dpanel" data-k="2" tabindex="-1">Проекты</button>
+   </div>
+   <div class="cdw-mac" id="cdw-dpanel" role="tabpanel" aria-label="Демо-дашборд с условными данными">
+    <div class="cdw-lap" aria-hidden="true">
+     <div class="cdw-frame"><div class="cdw-bezel"><div class="cdw-scr">
+      <div class="cdw-tb">Office Dashboard <em>Демо</em></div>
+      <div class="cdw-dash"><div class="cdw-dt" data-cdw="dt">Umsatz 2026</div><div class="cdw-kp" data-cdw="kp"><div><b>+12%</b><span>zum Vorjahr</span></div><div><b>84 T€</b><span>Q4</span></div><div><b>31</b><span>Kunden</span></div></div><div class="cdw-ch" data-cdw="ch"><i style="--h:38%"></i><i style="--h:46%"></i><i style="--h:42%"></i><i style="--h:55%"></i><i style="--h:51%"></i><i style="--h:60%"></i><i style="--h:58%"></i><i style="--h:67%"></i><i style="--h:64%"></i><i style="--h:74%"></i><i style="--h:71%"></i><i style="--h:82%"></i></div></div>
+     </div></div></div>
+     <div class="cdw-hinge"></div><div class="cdw-deck"></div>
+    </div>
+    <p class="cdw-sr" data-cdw="dsr">Демо-показатель «Продажи»: рост 12% к прошлому году, 84 тыс. евро за 4 квартал, 31 клиент. Данные условные.</p>
+   </div>
+   <p class="cdw-note">Условные демонстрационные данные. Интерфейс схематичный и не является скриншотом реальной программы.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 08 Практика и поддержка ===== -->
+<style>
+#cd-weiterbildung .cdw-sup .cdw-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--cdw-s5) var(--cdw-s6)}
+#cd-weiterbildung .cdw-route{list-style:none;padding:0;counter-reset:cdw-r;border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-route li{counter-increment:cdw-r;display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--cdw-s2);padding:var(--cdw-s3) 0;border-bottom:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-route li::before{content:counter(cdw-r,decimal-leading-zero);font:800 28px/1 var(--cdw-hd);color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-route b{display:block;font:600 18px/1.3 var(--cdw-hd)}
+#cd-weiterbildung .cdw-route span{display:block;color:var(--cdw-mute);font-size:16px;margin-top:4px}
+@media(max-width:1023px){#cd-weiterbildung .cdw-sup .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cdw-sec cdw-sup" id="cdw-support" aria-labelledby="cdw-h-sup">
+ <div class="cdw-wrap">
+  <div><p class="cdw-lab"><b>08</b> Практика и поддержка</p><h2 id="cdw-h-sup">Знания, которые применяются в работе</h2><p class="cdw-lead">Никакой лишней теории: задания построены на реальных рабочих ситуациях. Модуль 9 — гарантированная производственная практика в немецкой организации: 100% участников проходят практику и видят рабочие процессы, бюрократические процедуры, официальные требования и документы изнутри.</p></div>
+  <ol class="cdw-route">
+   <li><div><b>Консультация</b><span>Разбираем ваш опыт, цели и подходящий способ финансирования.</span></div></li>
+   <li><div><b>Помощь с документами для ваучера</b><span>Гид из шести шагов и чек-лист для разговора с Jobcenter или Agentur für Arbeit.</span></div></li>
+   <li><div><b>Обучение в группе</b><span>Поддержка на каждом этапе, возможность прокачать профессиональный немецкий.</span></div></li>
+   <li><div><b>Практика в немецкой организации</b><span>100% прохождение практики (модуль 9).</span></div></li>
+   <li><div><b>Сертификат и поиск работы</b><span>Сертификат государственного образца с перечнем модулей и часов; помощь в дальнейшем трудоустройстве.</span></div></li>
+  </ol>
+ </div>
+</section>
+
+<!-- ===== 09 Преподаватели (из конфигурации) ===== -->
+<style>
+#cd-weiterbildung .cdw-people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--cdw-s4) var(--cdw-s3)}
+#cd-weiterbildung .cdw-people img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cdw-cream)}
+#cd-weiterbildung .cdw-people h3{margin-top:var(--cdw-s2);font-size:19px}
+#cd-weiterbildung .cdw-people p{font-size:15px;color:var(--cdw-mute);margin-top:4px;line-height:1.5}
+#cd-weiterbildung .cdw-people .cdw-role{color:var(--cdw-teal-ink);font:600 14px var(--cdw-hd)}
+#cd-weiterbildung .cdw-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cdw-s3)}
+#cd-weiterbildung .cdw-case{background:var(--cdw-paper);padding:var(--cdw-s4);display:grid;gap:var(--cdw-s2)}
+#cd-weiterbildung .cdw-case dl{display:grid;gap:var(--cdw-s2)}
+#cd-weiterbildung .cdw-case dt{font:600 14px var(--cdw-hd);color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-case dd{font-size:16px}
+@media(max-width:1023px){#cd-weiterbildung .cdw-people{grid-template-columns:repeat(2,minmax(0,1fr))}#cd-weiterbildung .cdw-cases{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#cd-weiterbildung .cdw-people{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cdw-sec cdw-alt" id="cdw-teachers" aria-labelledby="cdw-h-teach" data-cdw="teachers" hidden>
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>09</b> Преподаватели</p><h2 id="cdw-h-teach">Кто ведёт занятия</h2></div></div>
+  <div class="cdw-people" data-cdw="teachersList"></div>
+ </div>
+</section>
+
+<!-- ===== 10 Истории выпускников (из конфигурации) ===== -->
+<section class="cdw-sec cdw-alt" id="cdw-cases" aria-labelledby="cdw-h-cases" data-cdw="cases" hidden>
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>10</b> Истории выпускников</p><h2 id="cdw-h-cases">Как это было у других</h2></div></div>
+  <div class="cdw-cases" data-cdw="casesList"></div>
+ </div>
+</section>
+
+<!-- ===== 11 Финансирование ===== -->
+<style>
+#cd-weiterbildung .cdw-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--cdw-ink);margin-bottom:var(--cdw-s4)}
+#cd-weiterbildung .cdw-pick button{min-height:60px;padding:12px 16px;background:none;border:0;border-right:1.5px solid var(--cdw-ink);font:600 15.5px/1.3 var(--cdw-hd);cursor:pointer;transition:background .2s,color .2s}
+#cd-weiterbildung .cdw-pick button:last-child{border-right:0}
+#cd-weiterbildung .cdw-pick button[aria-pressed=true]{background:var(--cdw-ink);color:var(--cdw-paper)}
+#cd-weiterbildung .cdw-fw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-fw article{padding:var(--cdw-s4) var(--cdw-s4) var(--cdw-s4) 0;display:flex;flex-direction:column;gap:var(--cdw-s2);transition:opacity .25s var(--cdw-ease)}
+#cd-weiterbildung .cdw-fw article+article{padding-left:var(--cdw-s4);border-left:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-fw .cdw-big{font:800 clamp(44px,5vw,72px)/.9 var(--cdw-hd);color:var(--cdw-teal-ink);letter-spacing:-.03em}
+#cd-weiterbildung .cdw-fw .cdw-yours{align-self:flex-start;background:var(--cdw-brick-ink);color:#FFFEF8;font:700 13px var(--cdw-hd);padding:4px 10px}
+#cd-weiterbildung .cdw-fw p{color:var(--cdw-mute);font-size:16px}
+#cd-weiterbildung .cdw-fw ol{padding-left:20px;display:grid;gap:8px;font-size:15.5px;line-height:1.5}
+#cd-weiterbildung .cdw-fw.cdw-f article:not(.cdw-hit){opacity:.45}
+#cd-weiterbildung .cdw-disc{margin-top:var(--cdw-s4);padding:var(--cdw-s3);background:var(--cdw-cream);border-left:3px solid var(--cdw-yellow);font-size:15.5px;line-height:1.55;max-width:80ch}
+@media(max-width:1023px){#cd-weiterbildung .cdw-fw{grid-template-columns:minmax(0,1fr)}#cd-weiterbildung .cdw-fw article+article{padding-left:0;border-left:0;border-top:1px solid var(--cdw-line)}#cd-weiterbildung .cdw-fw article{padding-right:0}}
+@media(max-width:640px){#cd-weiterbildung .cdw-pick{grid-template-columns:minmax(0,1fr)}#cd-weiterbildung .cdw-pick button{border-right:0;border-bottom:1.5px solid var(--cdw-ink)}#cd-weiterbildung .cdw-pick button:last-child{border-bottom:0}}
+</style>
+<section class="cdw-sec" id="cdw-funding" aria-labelledby="cdw-h-fund">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>11</b> Финансирование</p><h2 id="cdw-h-fund">Как можно оплатить обучение</h2></div><p class="cdw-lead">Три способа. Выберите свою ситуацию — подходящий вариант подсветится.</p></div>
+  <div class="cdw-pick" data-cdw="pick" role="group" aria-label="Ваша ситуация" hidden>
+   <button type="button" aria-pressed="false" data-f="seeking">Ищу работу</button><button type="button" aria-pressed="false" data-f="self">Работаю, плачу сам(а)</button><button type="button" aria-pressed="false" data-f="employer">Работодатель готов поддержать</button>
+  </div>
+  <div class="cdw-fw" data-cdw="fw" aria-live="polite">
+   <article data-f="voucher"><span class="cdw-yours" hidden>Подходит вам</span><div class="cdw-big">до 100%</div><h3>Bildungsgutschein</h3><p>Если вы безработны или ищете работу, Jobcenter или Agentur für Arbeit могут покрыть расходы на обучение.</p><ol><li>Запишитесь на консультацию в Jobcenter / Agentur für Arbeit.</li><li>Обоснуйте, как курс поможет вам найти работу.</li><li>Получите Bildungsgutschein и выберите курс из списка сертифицированных по AZAV.</li></ol></article>
+   <article data-f="self"><span class="cdw-yours" hidden>Подходит вам</span><div class="cdw-big">÷</div><h3>Самостоятельная оплата и рассрочка</h3><p>Индивидуальная рассрочка — подходит и работающим, и безработным.</p><ol><li>Выберите один или несколько модулей.</li><li>Мы подготовим для вас удобное предложение.</li></ol></article>
+   <article data-f="employer"><span class="cdw-yours" hidden>Подходит вам</span><div class="cdw-big">QCG</div><h3>Через работодателя</h3><p>Qualifizierungschancengesetz позволяет работодателям получать государственные субсидии на обучение сотрудников.</p><ol><li>Подробности — у нас или в Arbeitgeber-Service Агентства по труду.</li></ol></article>
+  </div>
+  <p class="cdw-disc">Окончательное решение о государственном финансировании принимают Jobcenter или Agentur für Arbeit. Оно зависит от вашей ситуации и выполнения установленных условий. Club Dialog консультирует и помогает подготовиться, но не принимает это решение.</p>
+ </div>
+</section>
+
+<!-- ===== 12 Гид по Bildungsgutschein ===== -->
+<style>
+#cd-weiterbildung .cdw-guide .cdw-head{align-items:end}
+#cd-weiterbildung .cdw-rail{display:none}
+#cd-weiterbildung .cdw-steps{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--cdw-dk-line)}
+#cd-weiterbildung .cdw-step{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--cdw-s3) var(--cdw-s5);padding:var(--cdw-s4) 0;border-bottom:1px solid var(--cdw-dk-line)}
+#cd-weiterbildung .cdw-step h3{font-size:clamp(20px,1.8vw,26px)}
+#cd-weiterbildung .cdw-step h3 span{color:var(--cdw-yellow);margin-right:10px}
+#cd-weiterbildung .cdw-step p{color:var(--cdw-dk-mute);margin-top:var(--cdw-s1)}
+#cd-weiterbildung .cdw-step blockquote{margin:0;padding-left:var(--cdw-s3);border-left:3px solid var(--cdw-teal);font:600 clamp(17px,1.4vw,20px)/1.45 var(--cdw-hd)}
+#cd-weiterbildung .cdw-step cite{display:block;margin-top:var(--cdw-s1);font:400 14px var(--cdw-tx);color:var(--cdw-dk-mute);font-style:normal}
+#cd-weiterbildung .cdw-gnav{display:none}
+#cd-weiterbildung.cdw-js .cdw-guide .cdw-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative;margin-bottom:var(--cdw-s4)}
+#cd-weiterbildung.cdw-js .cdw-rail::before{content:"";position:absolute;left:0;right:0;top:21px;height:1px;background:var(--cdw-dk-line)}
+#cd-weiterbildung.cdw-js .cdw-rail::after{content:"";position:absolute;left:0;top:20px;height:3px;width:var(--p,0%);background:var(--cdw-yellow);transition:width .35s var(--cdw-ease)}
+#cd-weiterbildung.cdw-js .cdw-rail button{position:relative;z-index:1;background:none;border:0;color:var(--cdw-dk-mute);text-align:left;cursor:pointer;padding:0 8px 0 0;display:grid;gap:10px;font:600 14px/1.3 var(--cdw-hd)}
+#cd-weiterbildung.cdw-js .cdw-rail button i{width:44px;height:44px;display:grid;place-items:center;background:var(--cdw-graphite);border:1.5px solid #5A626E;font:700 16px var(--cdw-hd);font-style:normal}
+#cd-weiterbildung.cdw-js .cdw-rail button[aria-selected=true]{color:var(--cdw-cream)}
+#cd-weiterbildung.cdw-js .cdw-rail button[aria-selected=true] i{background:var(--cdw-yellow);border-color:var(--cdw-yellow);color:var(--cdw-ink)}
+#cd-weiterbildung.cdw-js .cdw-rail button.cdw-done i{border-color:var(--cdw-yellow);color:var(--cdw-yellow)}
+#cd-weiterbildung.cdw-js .cdw-steps{border:0}
+#cd-weiterbildung.cdw-js .cdw-step{border-bottom:0;padding:var(--cdw-s4) 0 0;border-top:1px solid var(--cdw-dk-line)}
+#cd-weiterbildung.cdw-js .cdw-gnav{display:flex;gap:var(--cdw-s1);margin-top:var(--cdw-s4)}
+#cd-weiterbildung.cdw-js .cdw-gnav .cdw-btn{min-height:48px}
+@media(max-width:900px){#cd-weiterbildung .cdw-step{grid-template-columns:minmax(0,1fr)}#cd-weiterbildung.cdw-js .cdw-rail button span{display:none}}
+@media(max-width:400px){#cd-weiterbildung.cdw-js .cdw-rail button i{width:38px;height:38px}#cd-weiterbildung.cdw-js .cdw-rail::before{top:18px}#cd-weiterbildung.cdw-js .cdw-rail::after{top:17px}}
+</style>
+<section class="cdw-sec cdw-dark cdw-guide" id="cdw-guide" aria-labelledby="cdw-h-guide">
+ <div class="cdw-wrap">
+  <div class="cdw-head"><div><p class="cdw-lab"><b>12</b> Гид по Bildungsgutschein</p><h2 id="cdw-h-guide">6 шагов к ваучеру на обучение</h2></div><div><p class="cdw-lead" style="margin-bottom:var(--cdw-s3)">С января 2025 года в процесс выдачи ваучера через Jobcenter вовлечено и Агентство по труду (Agentur für Arbeit). Процедура стала сложнее, но при правильном подходе выполнима.</p><a class="cdw-btn cdw-btn-ln" href="https://docs.google.com/document/d/1bWQKfoygmu5_ljQUl5N7lxtC78dxcaOwSIYCGRqZm_g/edit?usp=sharing" target="_blank" rel="noopener" data-cdw="checklist">Скачать чек-лист <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-down"/></svg></a></div></div>
+  <div class="cdw-rail" role="tablist" aria-label="Шаги" data-cdw="rail"></div>
+  <ol class="cdw-steps" data-cdw="steps">
+   <li class="cdw-step" id="cdw-st1"><div><h3><span>1</span>Чёткое обоснование</h3><p>Объясните, почему курс важен для вашего карьерного роста: чем подробнее аргументы, тем выше шансы на одобрение. Подайте заявление в Jobcenter или Агентство по труду письменно.</p></div><blockquote>Ваше образование и опыт работы — обязательно укажите эти данные в резюме.<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+   <li class="cdw-step" id="cdw-st2"><div><h3><span>2</span>Знание рынка труда</h3><p>Изучите востребованные профессии и навыки, соберите статистику, чтобы подтвердить актуальность обучения.</p></div><blockquote>Внимательно изучите вакансии в вашем регионе и требования работодателей. Выявите, в чём ваш дефицит, и от этого отталкивайтесь в поиске обучения.<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+   <li class="cdw-step" id="cdw-st3"><div><h3><span>3</span>Сотрудничество с консультантом</h3><p>Регулярно сообщайте консультанту о поиске работы, успехах и планах. Покажите уверенность в выборе курса.</p></div><blockquote>Подготовьте три варианта курсов, пройдите собеседования и получите предложения от школ. Основные сайты поиска — meinNOW и KURSNET.<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+   <li class="cdw-step" id="cdw-st4"><div><h3><span>4</span>Документируйте усилия</h3><p>Соберите отклики и отказы работодателей, фиксируйте попытки трудоустройства.</p></div><blockquote>Письмо от потенциального работодателя, протокол консультации или отчёт о коучинге значительно повысят шансы на одобрение.<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+   <li class="cdw-step" id="cdw-st5"><div><h3><span>5</span>Выбор актуального курса</h3><p>Выбирайте курсы по дефицитным профессиям (Mangelberufe). Программы с упрощённым языком для тех, кто пока не владеет немецким в совершенстве, предпочтительны.</p></div><blockquote>Будьте готовы пройти тест в учебном заведении или в Агентстве по труду (Psychologische Begutachtung).<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+   <li class="cdw-step" id="cdw-st6"><div><h3><span>6</span>Право на возражение</h3><p>При отказе можно подать возражение (Widerspruch) в установленный срок.</p></div><blockquote>Проявляйте активность и настойчивость — и всё получится!<cite>Инга Шерстюк, консультант проекта</cite></blockquote></li>
+  </ol>
+  <div class="cdw-gnav" data-cdw="gnav"><button type="button" class="cdw-btn cdw-btn-ln" data-cdw="gprev">Назад</button><button type="button" class="cdw-btn" data-cdw="gnext">Дальше</button></div>
+ </div>
+</section>
+
+<!-- ===== 13 Сертификация ===== -->
+<style>
+#cd-weiterbildung .cdw-cert .cdw-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:var(--cdw-s5) var(--cdw-s6);align-items:start}
+#cd-weiterbildung .cdw-badge{display:flex;gap:var(--cdw-s3);align-items:center;margin-top:var(--cdw-s4);padding:var(--cdw-s3);border:1.5px solid var(--cdw-ink);max-width:480px}
+#cd-weiterbildung .cdw-badge .cdw-sq{flex:none;width:84px;height:84px;background:var(--cdw-teal-ink);color:#FFFEF8;display:grid;place-items:center;font:800 20px/1 var(--cdw-hd)}
+#cd-weiterbildung .cdw-badge dl{display:grid;gap:4px;font-size:15px}
+#cd-weiterbildung .cdw-badge dt{display:inline;font:600 14px var(--cdw-hd);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-badge dd{display:inline}
+#cd-weiterbildung .cdw-facts2{list-style:none;padding:0;border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-facts2 li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:var(--cdw-s2);padding:var(--cdw-s3) 0;border-bottom:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-facts2 svg{color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-facts2 b{display:block;font:600 17px/1.35 var(--cdw-hd)}
+#cd-weiterbildung .cdw-facts2 span{display:block;color:var(--cdw-mute);font-size:15.5px;margin-top:4px}
+@media(max-width:1023px){#cd-weiterbildung .cdw-cert .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="cdw-sec cdw-alt cdw-cert" id="cdw-cert" aria-labelledby="cdw-h-cert">
+ <div class="cdw-wrap">
+  <div>
+   <p class="cdw-lab"><b>13</b> Сертификация</p>
+   <h2 id="cdw-h-cert">Учебный центр, сертифицированный по AZAV</h2>
+   <div class="cdw-badge"><div class="cdw-sq">AZAV</div><dl><div><dt>Учреждение:</dt> <dd>Club Dialog e.V., Berlin</dd></div><div data-cdw="certifier" hidden><dt>Сертифицирующий орган:</dt> <dd></dd></div><div data-cdw="certno" hidden><dt>Номер сертификата:</dt> <dd></dd></div><div data-cdw="certvalid" hidden><dt>Действителен до:</dt> <dd></dd></div></dl></div>
+  </div>
+  <ul class="cdw-facts2">
+   <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-shield"/></svg><div><b>Что означает AZAV</b><span>Сертификация по AZAV — условие, при котором учебное учреждение и его программы могут финансироваться через Bildungsgutschein от Jobcenter или Agentur für Arbeit.</span></div></li>
+   <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-award"/></svg><div><b>Документ об окончании</b><span data-cdw-pass="certificate">Сертификат государственного образца с вкладышем: модули, темы, количество часов</span></div></li>
+   <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-file"/></svg><div><b>Соответствие стандартам ISO</b><span>Соответствие международным стандартам ISO позволяет Club Dialog сотрудничать с Agentur für Arbeit, выдавать государственные сертификаты немецкого образца и обеспечивать признание программ на федеральном уровне.</span></div></li>
+   <li><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-users"/></svg><div><b>Опыт</b><span data-cdw="sinceText">Club Dialog e.V. работает в Берлине с 1988 года и помогает специалистам из Восточной Европы обрести уверенность, профессию и будущее в Германии.</span></div></li>
+  </ul>
+ </div>
+</section>
+
+<!-- ===== 14 FAQ ===== -->
+<style>
+#cd-weiterbildung .cdw-faq .cdw-wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:var(--cdw-s5) var(--cdw-s6)}
+#cd-weiterbildung .cdw-qa{border-top:1.5px solid var(--cdw-ink)}
+#cd-weiterbildung .cdw-qa details{border-bottom:1px solid var(--cdw-line)}
+#cd-weiterbildung .cdw-qa summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:var(--cdw-s2);align-items:center;padding:var(--cdw-s3) 0;min-height:56px;font:600 clamp(17px,1.4vw,20px)/1.35 var(--cdw-hd)}
+#cd-weiterbildung .cdw-qa summary::-webkit-details-marker{display:none}
+#cd-weiterbildung .cdw-qa summary svg{transition:transform .25s var(--cdw-ease)}
+#cd-weiterbildung .cdw-qa details[open] summary svg{transform:rotate(45deg)}
+#cd-weiterbildung .cdw-qa .cdw-ans{padding:0 var(--cdw-s5) var(--cdw-s3) 0;color:var(--cdw-mute);max-width:68ch}
+#cd-weiterbildung .cdw-qa .cdw-ans a{color:var(--cdw-teal-ink)}
+@media(max-width:1023px){#cd-weiterbildung .cdw-faq .cdw-wrap{grid-template-columns:minmax(0,1fr)}#cd-weiterbildung .cdw-qa .cdw-ans{padding-right:0}}
+</style>
+<section class="cdw-sec cdw-faq" id="cdw-faq" aria-labelledby="cdw-h-faq">
+ <div class="cdw-wrap">
+  <div><p class="cdw-lab"><b>14</b> Вопросы и ответы</p><h2 id="cdw-h-faq">Частые вопросы</h2><p class="cdw-lead">Не нашли ответ? Задайте вопрос на бесплатной консультации.</p></div>
+  <div class="cdw-qa">
+   <details><summary>Сколько стоит обучение?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p data-cdw="faqPrice">Стоимость — по запросу: она зависит от выбранных модулей, точную сумму назовём на консультации. По Bildungsgutschein Jobcenter или Agentur für Arbeit могут покрыть расходы полностью, также возможна индивидуальная рассрочка.</p></div></details>
+   <details><summary>Как получить финансирование?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p>Есть три пути: Bildungsgutschein, самостоятельная оплата с рассрочкой и обучение через работодателя (QCG). Решение о государственном финансировании принимают Jobcenter или Agentur für Arbeit. Подготовиться поможет наш <a href="#cdw-guide">гид из 6 шагов</a>.</p></div></details>
+   <details><summary>Какие требования к участникам?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p>Программа рассчитана на специалистов с опытом в бухгалтерии, управлении проектами, офис-менеджменте или HR. <span data-cdw="faqGerman">Требуемый уровень немецкого — от B1.</span></p></div></details>
+   <details><summary>Сколько длится обучение?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p data-cdw="faqDuration">Один модуль длится 1 месяц, занятия с 9:00 до 16:00. Программа состоит из девяти модулей, последний из них — практика. Обучение цикличное: подключиться можно в любой момент.</p></div></details>
+   <details><summary>Можно учиться онлайн?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p>Да. Формат гибридный: можно заниматься онлайн, а по желанию — очно в Club Dialog, Lindower Str. 18, 13347 Berlin.</p></div></details>
+   <details><summary>На каком языке проходит обучение?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p data-cdw="faqLang">Обучение проходит на немецком языке — так вы сразу прокачиваете профессиональный немецкий. Если что-то непонятно, преподаватель может объяснить на удобном для вас языке.</p></div></details>
+   <details><summary>Будет ли практика?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p>Да. Модуль 9 — гарантированная производственная практика в немецкой организации: 100% участников проходят практику.</p></div></details>
+   <details><summary>Какой документ я получу?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p data-cdw-pass="certificate">Сертификат государственного образца с вкладышем: модули, темы, количество часов</p></div></details>
+   <details><summary>Как записаться?<svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-plus"/></svg></summary><div class="cdw-ans"><p>Оставьте заявку в <a href="#cdw-form">форме ниже</a> или позвоните по телефону 030 / 204 48 59. Мы свяжемся с вами и проведём бесплатную консультацию.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 15 Форма ===== -->
+<style>
+#cd-weiterbildung .cdw-reg{background:var(--cdw-teal-ink);color:#FFFEF8}
+#cd-weiterbildung .cdw-reg .cdw-lab{color:rgba(255,254,248,.85)}#cd-weiterbildung .cdw-reg .cdw-lab b{color:var(--cdw-yellow)}#cd-weiterbildung .cdw-reg .cdw-lab::after{background:rgba(255,254,248,.35)}
+#cd-weiterbildung .cdw-reg .cdw-lead{color:rgba(255,254,248,.92)}
+#cd-weiterbildung .cdw-reg .cdw-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--cdw-s5) var(--cdw-s6);align-items:start}
+#cd-weiterbildung .cdw-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--cdw-s3);margin-top:var(--cdw-s5);list-style:none;padding:0}
+#cd-weiterbildung .cdw-3 li{border-top:1.5px solid rgba(255,254,248,.6);padding-top:var(--cdw-s2)}
+#cd-weiterbildung .cdw-3 b{display:block;font:800 30px/1 var(--cdw-hd);color:var(--cdw-yellow)}
+#cd-weiterbildung .cdw-3 span{display:block;margin-top:var(--cdw-s1);font-size:15.5px;line-height:1.45}
+#cd-weiterbildung .cdw-card{background:var(--cdw-paper);color:var(--cdw-ink);padding:clamp(24px,3.5vw,48px)}
+#cd-weiterbildung .cdw-card h3{font-size:clamp(21px,1.8vw,26px);margin-bottom:var(--cdw-s3)}
+#cd-weiterbildung .cdw-f{display:grid;gap:var(--cdw-s3)}
+#cd-weiterbildung .cdw-fld{display:grid;gap:6px}
+#cd-weiterbildung .cdw-fld label{font:600 15px var(--cdw-hd)}
+#cd-weiterbildung .cdw-fld label small{font:400 13px var(--cdw-tx);color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-fld input,#cd-weiterbildung .cdw-fld select{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #8A8E96;background:#fff;font-size:16px;border-radius:0;-webkit-appearance:none;appearance:none}
+#cd-weiterbildung .cdw-fld select{background-image:linear-gradient(45deg,transparent 50%,#13151C 50%),linear-gradient(135deg,#13151C 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat}
+#cd-weiterbildung .cdw-fld input:focus,#cd-weiterbildung .cdw-fld select:focus{border-color:var(--cdw-teal-ink);outline:3px solid rgba(62,116,116,.3);outline-offset:0}
+#cd-weiterbildung .cdw-fld [aria-invalid=true]{border-color:var(--cdw-brick-ink)}
+#cd-weiterbildung .cdw-err{color:var(--cdw-brick-ink);font-size:14px;min-height:0}
+#cd-weiterbildung .cdw-chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;font-size:14.5px;line-height:1.5;color:var(--cdw-mute)}
+#cd-weiterbildung .cdw-chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-chk a{color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-f .cdw-btn{width:100%}
+#cd-weiterbildung .cdw-status{padding:var(--cdw-s2);font-size:15.5px;line-height:1.5}
+#cd-weiterbildung .cdw-status.cdw-ok{background:#E6F0EF;border-left:3px solid var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-status.cdw-bad{background:#FBEAE4;border-left:3px solid var(--cdw-brick-ink)}
+#cd-weiterbildung .cdw-status.cdw-info{background:var(--cdw-cream);border-left:3px solid var(--cdw-yellow)}
+#cd-weiterbildung .cdw-alt-link{font-size:14.5px;color:var(--cdw-mute);margin-top:var(--cdw-s2)}
+#cd-weiterbildung .cdw-alt-link a{color:var(--cdw-teal-ink)}
+#cd-weiterbildung .cdw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cdw-s2)}
+@media(max-width:480px){#cd-weiterbildung .cdw-two{grid-template-columns:minmax(0,1fr);gap:var(--cdw-s3)}}
+#cd-weiterbildung .cdw-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:1023px){#cd-weiterbildung .cdw-reg .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){#cd-weiterbildung .cdw-3{grid-template-columns:minmax(0,1fr);gap:var(--cdw-s2)}#cd-weiterbildung .cdw-3 li{display:flex;gap:var(--cdw-s2);align-items:baseline}#cd-weiterbildung .cdw-3 span{margin:0}}
+</style>
+<section class="cdw-sec cdw-reg" id="cdw-form" aria-labelledby="cdw-h-form">
+ <div class="cdw-wrap">
+  <div>
+   <p class="cdw-lab"><b>15</b> Запись</p>
+   <h2 id="cdw-h-form">Получите бесплатную консультацию</h2>
+   <p class="cdw-lead">Оставьте контакты — мы свяжемся с вами, ответим на вопросы о программе и поможем подготовиться к получению ваучера.</p>
+   <ol class="cdw-3"><li><b>1</b><span>Вы оставляете заявку</span></li><li><b>2</b><span>Мы звоним в удобное время</span></li><li><b>3</b><span>Обсуждаем программу и финансирование</span></li></ol>
+  </div>
+  <div class="cdw-card">
+   <h3>Заявка на консультацию</h3>
+   <form class="cdw-f" data-cdw="form" novalidate>
+    <div class="cdw-two"><div class="cdw-fld"><label for="cdw-fname">Имя <small>(Vorname, латиницей)</small></label><input id="cdw-fname" name="firstname" type="text" autocomplete="given-name" required aria-describedby="cdw-fname-e"><p class="cdw-err" id="cdw-fname-e"></p></div>
+    <div class="cdw-fld"><label for="cdw-lname">Фамилия <small>(Nachname, латиницей)</small></label><input id="cdw-lname" name="lastname" type="text" autocomplete="family-name" required aria-describedby="cdw-lname-e"><p class="cdw-err" id="cdw-lname-e"></p></div></div>
+    <div class="cdw-fld"><label for="cdw-phone">Телефон</label><input id="cdw-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+49 …" required aria-describedby="cdw-phone-e"><p class="cdw-err" id="cdw-phone-e"></p></div>
+    <div class="cdw-fld"><label for="cdw-email">E-mail</label><input id="cdw-email" name="email" type="email" autocomplete="email" required aria-describedby="cdw-email-e"><p class="cdw-err" id="cdw-email-e"></p></div>
+    <div class="cdw-fld" data-cdw="timeWrap"><label for="cdw-time">Удобное время для связи</label><select id="cdw-time" name="time"><option value="">Не важно</option><option>Утро (9–12)</option><option>День (12–15)</option><option>После обеда (15–18)</option></select></div>
+    <div class="cdw-hp" aria-hidden="true"><label for="cdw-web">Не заполняйте это поле</label><input id="cdw-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <div class="cdw-chk"><input id="cdw-consent" name="consent" type="checkbox" required aria-describedby="cdw-consent-e"><label for="cdw-consent">Я согласен(на) на обработку моих данных для связи по заявке в соответствии с <a href="https://www.club-dialog.de/datenschutz/" target="_blank" rel="noopener" data-cdw="privacy">политикой конфиденциальности (Datenschutz)</a>.</label></div>
+    <p class="cdw-err" id="cdw-consent-e"></p>
+    <button class="cdw-btn" type="submit" data-cdw="submit">Отправить заявку <svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-arrow"/></svg></button>
+    <div class="cdw-status" data-cdw="status" role="status" aria-live="polite" hidden></div>
+   </form>
+   <p class="cdw-alt-link">Также можно записаться через <a href="https://2g2kh7.share-eu1.hsforms.com/2xcv1OZ0gQ2K-Ue39_lXhDw" target="_blank" rel="noopener" data-cdw="gform">онлайн-форму</a> или по телефону <a href="tel:+49302044859" data-cdw-phone>030 / 204 48 59</a>.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== 16 Контакты ===== -->
+<style>
+#cd-weiterbildung .cdw-ct .cdw-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));gap:var(--cdw-s5) var(--cdw-s4)}
+#cd-weiterbildung .cdw-ct small{display:flex;gap:8px;align-items:center;color:var(--cdw-dk-mute);font-size:14px;margin-bottom:6px}
+#cd-weiterbildung .cdw-ct small svg{width:18px;height:18px}
+#cd-weiterbildung .cdw-ct p,#cd-weiterbildung .cdw-ct a{font-size:17px;text-decoration:none}
+#cd-weiterbildung .cdw-ct a.cdw-v{font:600 18px var(--cdw-hd)}
+#cd-weiterbildung .cdw-ct a:hover{text-decoration:underline}
+#cd-weiterbildung .cdw-soc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cdw-s1);margin-top:var(--cdw-s2);max-width:320px}
+#cd-weiterbildung .cdw-soc a{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid #5A626E;font:600 14px var(--cdw-hd)!important}
+#cd-weiterbildung .cdw-soc a:hover{background:var(--cdw-cream);color:var(--cdw-ink);text-decoration:none}
+#cd-weiterbildung .cdw-foot{background:var(--cdw-graphite);color:var(--cdw-dk-mute);border-top:1px solid var(--cdw-dk-line);font-size:14px}
+#cd-weiterbildung .cdw-foot .cdw-wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--cdw-s2);padding-block:var(--cdw-s3)}
+#cd-weiterbildung .cdw-foot nav{display:flex;gap:var(--cdw-s3)}
+@media(max-width:1023px){#cd-weiterbildung .cdw-ct .cdw-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}#cd-weiterbildung .cdw-ct h2{grid-column:1/-1}}
+@media(max-width:560px){#cd-weiterbildung .cdw-ct .cdw-wrap{grid-template-columns:minmax(0,1fr)}}
+/* Мобильная панель */
+#cd-weiterbildung .cdw-bar{display:none}
+@media(max-width:767px){
+ #cd-weiterbildung.cdw-js .cdw-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cdw-s1);position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,254,248,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--cdw-line);transition:transform .3s var(--cdw-ease)}
+ #cd-weiterbildung.cdw-js .cdw-bar.cdw-hide{transform:translateY(110%)}
+ #cd-weiterbildung.cdw-js .cdw-bar .cdw-btn{min-height:48px;padding:8px 10px}
+ #cd-weiterbildung.cdw-js{padding-bottom:76px}
+}
+</style>
+<section class="cdw-sec cdw-dark cdw-ct" id="cdw-contacts" aria-labelledby="cdw-h-ct">
+ <div class="cdw-wrap">
+  <h2 id="cdw-h-ct">Контакты</h2>
+  <div><small><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-pin"/></svg>Адрес</small><p>Club Dialog e.V.<br>Lindower Str. 18<br>13347 Berlin</p></div>
+  <div><small><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-phone"/></svg>Телефон</small><a class="cdw-v" href="tel:+49302044859" data-cdw-phone>030 / 204 48 59</a><small style="margin-top:var(--cdw-s2)">Факс</small><p>030 / 204 46 10</p></div>
+  <div><small><svg class="cdw-ic" aria-hidden="true"><use href="#cdw-i-mail"/></svg>E-mail</small><a class="cdw-v" href="mailto:info@club-dialog.de">info@club-dialog.de</a>
+   <div class="cdw-soc"><a href="https://t.me/DialogKarrierezentrum" target="_blank" rel="noopener" data-cdw-tg>Telegram</a><a href="https://www.instagram.com/karriere_zentrum/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61573712369566" target="_blank" rel="noopener">Facebook</a><a href="https://www.club-dialog.de/de/" target="_blank" rel="noopener">club-dialog.de</a></div>
+  </div>
+ </div>
+</section>
+<div class="cdw-foot"><div class="cdw-wrap"><span>© 1988–2026 Club Dialog e.V. · Фото на странице — иллюстрации, созданные с помощью ИИ</span><nav aria-label="Правовая информация"><a href="https://www.club-dialog.de/impressum-3/" target="_blank" rel="noopener">Impressum</a><a href="https://www.club-dialog.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a></nav></div></div>
+<div class="cdw-bar" data-cdw="bar"><a class="cdw-btn" href="#cdw-form" data-cdw-cta="mobile_bar">Консультация</a><a class="cdw-btn cdw-btn-ln" href="tel:+49302044859" data-cdw-phone>Позвонить</a></div>
+</div>
+
+<script>
+(function () {
+ "use strict";
+ function init() {
+  var root = document.getElementById("cd-weiterbildung");
+  if (!root || root.getAttribute("data-cdw-ready") === "1") return;
+  root.setAttribute("data-cdw-ready", "1");
+  root.classList.add("cdw-js");
+
+  var D = {
+   showTodo: false, passport: {}, programPdf: null, org: { foundedYear: 1988, azav: {} },
+   images: { base: "images/", map: {} }, teachers: [], graduates: [], quiz: { passToForm: false },
+   form: { mode: "fallback", hubspot: null, endpoint: null, anchor: null, fallbackUrl: null, privacyUrl: null },
+   analytics: { enabled: false, consent: function () { return false; } }, utm: { store: false }, contacts: {}
+  };
+  var DEL = (root.getAttribute("lang") || "").toLowerCase().indexOf("de") === 0;
+  var L = function (ru, de) { return DEL ? de : ru; };
+  var C = window.CD_WEITERBILDUNG_CONFIG || {};
+  function pick(a, b) { return b === undefined || b === null ? a : b; }
+  var cfg = {
+   showTodo: !!C.showTodo,
+   passport: (DEL ? C.passport_de : C.passport) || {},
+   langUrls: C.langUrls || null,
+   programPdf: C.programPdf || null,
+   org: C.org || D.org,
+   images: C.images || D.images,
+   teachers: Array.isArray(C.teachers) ? C.teachers : [],
+   graduates: Array.isArray(C.graduates) ? C.graduates : [],
+   quiz: C.quiz || D.quiz,
+   form: Object.assign({}, D.form, C.form || {}),
+   analytics: Object.assign({}, D.analytics, C.analytics || {}),
+   utm: C.utm || D.utm,
+   contacts: C.contacts || {}
+  };
+
+  var $ = function (s, el) { return (el || root).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Аналитика: только без персональных данных и после согласия ---------- */
+  function track(event, params) {
+   try {
+    if (!cfg.analytics.enabled) return;
+    if (typeof cfg.analytics.consent === "function" && !cfg.analytics.consent()) return;
+    window.dataLayer = window.dataLayer || [];
+    var p = { event: event }; for (var k in (params || {})) p[k] = params[k];
+    window.dataLayer.push(p);
+   } catch (e) {}
+  }
+  root.addEventListener("click", function (e) {
+   var a = e.target.closest ? e.target.closest("a,button") : null; if (!a || !root.contains(a)) return;
+   var cta = a.getAttribute("data-cdw-cta");
+   if (cta === "hero") track("hero_cta_click", { cta_location: "hero" });
+   else if (cta) track("cta_click", { cta_location: cta });
+   if (a.hasAttribute("data-cdw-phone")) track("phone_click", { link_location: cta || "contacts" });
+   if (a.hasAttribute("data-cdw-tg")) track("telegram_click", {});
+   if (a.getAttribute("data-cdw") === "checklist") track("guide_download", { file: "checklist" });
+  });
+
+  /* ---------- Изображения из конфигурации ---------- */
+  (function () {
+   var base = cfg.images.base, map = cfg.images.map || {};
+   if (base === "images/" && !Object.keys(map).length) return;
+   function url(file) { return map[file] || (base + file); }
+   $$("img[data-cdw-img]").forEach(function (img) {
+    var src = img.getAttribute("src"), set = img.getAttribute("srcset");
+    if (src) img.src = url(src.replace(/^images\//, ""));
+    if (set) img.srcset = set.split(",").map(function (p) { var t = p.trim().split(/\s+/); return url(t[0].replace(/^images\//, "")) + " " + t[1]; }).join(", ");
+   });
+  })();
+
+  /* ---------- Паспорт и связанные тексты ---------- */
+  var P = cfg.passport || {};
+  $$("[data-cdw-pass]").forEach(function (dd) {
+   var k = dd.getAttribute("data-cdw-pass"), v = P[k];
+   if (v) { dd.textContent = v; dd.classList.remove("cdw-tbd"); }
+   else if (cfg.showTodo && dd.tagName === "DD") { var t = document.createElement("span"); t.className = "cdw-todo"; t.textContent = L("Требует заполнения", "Bitte ausfüllen"); dd.appendChild(t); }
+  });
+  
+  if (P.german) { var fg = $("[data-cdw=faqGerman]"); if (fg) fg.textContent = L("Требуемый уровень немецкого: " + (P.german.charAt(0).toLowerCase() + P.german.slice(1)) + ".", "Erforderliche Deutschkenntnisse: " + (P.german.charAt(0).toLowerCase() + P.german.slice(1)) + "."); }
+  
+  
+  if (cfg.programPdf) { var pdf = $("[data-cdw=pdf]"); if (pdf) { pdf.href = cfg.programPdf; pdf.hidden = false; } }
+  var org = cfg.org || {}, az = org.azav || {};
+  if (org.foundedYear) { var s1 = $("[data-cdw=since]"); if (s1) s1.textContent = L("с ", "seit ") + org.foundedYear; }
+  [["certifier", az.certifier], ["certno", az.certificateNo], ["certvalid", az.validUntil]].forEach(function (x) { var el = $("[data-cdw=" + x[0] + "]"); if (el && x[1]) { el.querySelector("dd").textContent = x[1]; el.hidden = false; } });
+  var ct = cfg.contacts || {};
+  if (ct.checklist) { var cl = $("[data-cdw=checklist]"); if (cl) cl.href = ct.checklist; }
+  if (cfg.form.fallbackUrl) { var gf = $("[data-cdw=gform]"); if (gf) gf.href = cfg.form.fallbackUrl; }
+  var HS = cfg.form.hubspot || null;
+  if (cfg.form.mode === "hubspot" && (!HS || !HS.timeProperty)) { var tw = $("[data-cdw=timeWrap]"); if (tw) tw.hidden = true; }
+  if (cfg.form.privacyUrl) { var pv = $("[data-cdw=privacy]"); if (pv) pv.href = cfg.form.privacyUrl; }
+
+  /* ---------- Переключатель языка ---------- */
+  if (cfg.langUrls) $$("[data-cdw-lang]").forEach(function (l) { var u = cfg.langUrls[l.getAttribute("data-cdw-lang")]; if (u) l.href = u; });
+
+  /* ---------- Мобильное меню ---------- */
+  var top = $("[data-cdw=top]"), burg = $("[data-cdw=burg]"), nav = $("#cdw-nav");
+  function closeMenu() { if (!top) return; top.classList.remove("cdw-open"); if (burg) { burg.setAttribute("aria-expanded", "false"); burg.setAttribute("aria-label", L("Открыть меню", "Menü öffnen")); } }
+  if (burg && top) {
+   burg.addEventListener("click", function () { var o = top.classList.toggle("cdw-open"); burg.setAttribute("aria-expanded", o ? "true" : "false"); burg.setAttribute("aria-label", o ? L("Закрыть меню", "Menü schließen") : L("Открыть меню", "Menü öffnen")); });
+   root.addEventListener("keydown", function (e) { if (e.key === "Escape" && top.classList.contains("cdw-open")) { closeMenu(); burg.focus(); } });
+  }
+  if (nav) nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
+
+  /* ---------- Плавная навигация к якорям ---------- */
+  root.addEventListener("click", function (e) {
+   var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || !root.contains(a)) return;
+   var id = a.getAttribute("href").slice(1); if (!id) return;
+   var t = document.getElementById(id); if (!t || !root.contains(t)) return;
+   e.preventDefault();
+   if (t.tagName === "DETAILS") { if (window.matchMedia("(min-width:1024px)").matches && tabsReady) selectMod(mods.indexOf(t)); else t.open = true; }
+   var y = t.getBoundingClientRect().top + window.pageYOffset - 80;
+   window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+   if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+   t.focus({ preventScroll: true });
+  });
+  var links = nav ? $$("a", nav) : [];
+  if ("IntersectionObserver" in window && links.length) {
+   var navIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) links.forEach(function (l) { l.setAttribute("aria-current", l.getAttribute("href") === "#" + en.target.id ? "true" : "false"); }); }); }, { rootMargin: "-45% 0px -50% 0px" });
+   links.forEach(function (l) { var s = document.getElementById(l.getAttribute("href").slice(1)); if (s) navIO.observe(s); });
+  }
+
+  /* ---------- Карьерные карточки ---------- */
+  $$("[data-cdw-career]").forEach(function (d) { d.addEventListener("toggle", function () { if (d.open) track("career_card_open", { career: d.getAttribute("data-cdw-career") }); }); });
+
+  /* ---------- Модули: вкладки на десктопе, аккордеон на мобильных ---------- */
+  var mods = $$(".cdw-mod"), tabsBox = $("[data-cdw=tabs]"), prog = $("[data-cdw=prog]"), tabsReady = false, curMod = 0;
+  function selectMod(i, focus) {
+   if (i < 0 || i >= mods.length) return; curMod = i;
+   mods.forEach(function (m, j) { m.open = j === i; m.hidden = j !== i; });
+   $$("button", tabsBox).forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; if (j === i && focus) b.focus(); });
+   track("module_view", { module_number: i + 1 });
+  }
+  if (tabsBox && mods.length) {
+   tabsBox.innerHTML = mods.map(function (m, i) { var h = m.querySelector("h3"); m.setAttribute("role", "tabpanel"); m.setAttribute("aria-labelledby", "cdw-tab-" + i); return '<button type="button" role="tab" id="cdw-tab-' + i + '" aria-controls="' + m.id + '" aria-selected="false" tabindex="-1"><span>' + (i + 1) + "</span>" + esc(h ? h.textContent : "") + "</button>"; }).join("");
+   tabsBox.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectMod($$("button", tabsBox).indexOf(b)); });
+   tabsBox.addEventListener("keydown", function (e) { var n = mods.length; if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); selectMod((curMod + 1) % n, true); } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); selectMod((curMod - 1 + n) % n, true); } else if (e.key === "Home") { e.preventDefault(); selectMod(0, true); } else if (e.key === "End") { e.preventDefault(); selectMod(n - 1, true); } });
+   var mq = window.matchMedia("(min-width:1024px)");
+   var applyMode = function () {
+    if (mq.matches) { prog.classList.add("cdw-tabbed"); tabsReady = true; selectMod(curMod); mods.forEach(function (m) { m.querySelector("summary").tabIndex = -1; }); }
+    else { prog.classList.remove("cdw-tabbed"); tabsReady = false; mods.forEach(function (m) { m.hidden = false; m.removeAttribute("role"); m.querySelector("summary").removeAttribute("tabindex"); }); }
+   };
+   mods.forEach(function (m, i) { m.addEventListener("toggle", function () { if (!tabsReady && m.open) track("module_view", { module_number: i + 1 }); }); });
+   if (mq.addEventListener) mq.addEventListener("change", applyMode); else if (mq.addListener) mq.addListener(applyMode);
+   applyMode();
+  }
+
+  /* ---------- Демо-дашборд ---------- */
+  var sets = [
+   { t: "Umsatz 2026", k: [["+12%", "zum Vorjahr"], ["84 T€", "Q4"], ["31", "Kunden"]], v: [38, 46, 42, 55, 51, 60, 58, 67, 64, 74, 71, 82], sr: L("Демо-показатель «Продажи»: рост 12% к прошлому году, 84 тыс. евро за 4 квартал, 31 клиент. Данные условные.", "Demo-Kennzahl „Umsatz“: plus 12 % zum Vorjahr, 84 Tsd. Euro im 4. Quartal, 31 Kunden. Fiktive Daten.") },
+   { t: "Kosten 2026", k: [["−4%", "zum Vorjahr"], ["52 T€", "Q4"], ["18", "Positionen"]], v: [70, 66, 68, 61, 63, 58, 60, 55, 57, 52, 54, 49], sr: L("Демо-показатель «Расходы»: снижение на 4% к прошлому году, 52 тыс. евро за 4 квартал, 18 статей. Данные условные.", "Demo-Kennzahl „Kosten“: minus 4 % zum Vorjahr, 52 Tsd. Euro im 4. Quartal, 18 Positionen. Fiktive Daten.") },
+   { t: "Projekte 2026", k: [["7", "aktiv"], ["92%", "im Zeitplan"], ["3", "Meilensteine"]], v: [20, 34, 30, 48, 44, 58, 52, 63, 70, 66, 78, 88], sr: L("Демо-показатель «Проекты»: 7 активных проектов, 92% в срок, 3 контрольные точки. Данные условные.", "Demo-Kennzahl „Projekte“: 7 aktive Projekte, 92 % im Zeitplan, 3 Meilensteine. Fiktive Daten.") }
+  ];
+  var dtabs = $("[data-cdw=dtabs]");
+  if (dtabs) {
+   dtabs.hidden = false;
+   var dset = function (k, focus) {
+    var s = sets[k]; if (!s) return;
+    var dt = $("[data-cdw=dt]"), kp = $("[data-cdw=kp]"), ch = $("[data-cdw=ch]"), sr = $("[data-cdw=dsr]");
+    if (dt) dt.textContent = s.t;
+    if (kp) kp.innerHTML = s.k.map(function (x) { return "<div><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div>"; }).join("");
+    if (ch) $$("i", ch).forEach(function (b, i) { b.style.setProperty("--h", s.v[i] + "%"); });
+    if (sr) sr.textContent = s.sr;
+    $$("button", dtabs).forEach(function (b, i) { b.setAttribute("aria-selected", i === k ? "true" : "false"); b.tabIndex = i === k ? 0 : -1; if (i === k && focus) b.focus(); });
+   };
+   dtabs.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) dset(+b.getAttribute("data-k")); });
+   dtabs.addEventListener("keydown", function (e) { var cur = $$("button", dtabs).findIndex(function (b) { return b.getAttribute("aria-selected") === "true"; }); if (e.key === "ArrowRight") { e.preventDefault(); dset((cur + 1) % 3, true); } if (e.key === "ArrowLeft") { e.preventDefault(); dset((cur + 2) % 3, true); } });
+  }
+
+  /* ---------- Подбор финансирования ---------- */
+  var pickBox = $("[data-cdw=pick]"), fw = $("[data-cdw=fw]");
+  if (pickBox && fw) {
+   pickBox.hidden = false;
+   var fmap = { seeking: ["voucher", "self"], self: ["self"], employer: ["employer"] };
+   pickBox.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    var on = b.getAttribute("aria-pressed") !== "true";
+    $$("button", pickBox).forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+    $$("article", fw).forEach(function (a) { a.classList.remove("cdw-hit"); a.querySelector(".cdw-yours").hidden = true; });
+    if (on) {
+     b.setAttribute("aria-pressed", "true"); fw.classList.add("cdw-f");
+     (fmap[b.getAttribute("data-f")] || []).forEach(function (f) { var a = $('article[data-f="' + f + '"]', fw); if (a) { a.classList.add("cdw-hit"); a.querySelector(".cdw-yours").hidden = false; } });
+     track("funding_select", { funding_situation: b.getAttribute("data-f") });
+    } else fw.classList.remove("cdw-f");
+   });
+  }
+
+  /* ---------- Гид: пошаговый режим ---------- */
+  var rail = $("[data-cdw=rail]"), steps = $$(".cdw-step"), gp = $("[data-cdw=gprev]"), gn = $("[data-cdw=gnext]"), gi = 0;
+  if (rail && steps.length) {
+   rail.innerHTML = steps.map(function (s, i) { var h = s.querySelector("h3"); var title = h ? h.textContent.replace(/^\d+/, "") : ""; s.setAttribute("role", "tabpanel"); s.setAttribute("aria-labelledby", "cdw-gt-" + i); return '<button type="button" role="tab" id="cdw-gt-' + i + '" aria-controls="' + s.id + '" aria-selected="false" tabindex="-1"><i>' + (i + 1) + "</i><span>" + esc(title) + "</span></button>"; }).join("");
+   var gshow = function (i, focus) {
+    gi = (i + steps.length) % steps.length;
+    steps.forEach(function (s, j) { s.hidden = j !== gi; });
+    $$("button", rail).forEach(function (b, j) { b.setAttribute("aria-selected", j === gi ? "true" : "false"); b.tabIndex = j === gi ? 0 : -1; b.classList.toggle("cdw-done", j < gi); if (j === gi && focus) b.focus(); });
+    rail.style.setProperty("--p", (gi / (steps.length - 1) * 100) + "%");
+    if (gp) gp.disabled = gi === 0;
+    if (gn) gn.textContent = gi === steps.length - 1 ? L("Сначала", "Von vorn") : L("Дальше", "Weiter");
+   };
+   rail.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) gshow($$("button", rail).indexOf(b)); });
+   rail.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") { e.preventDefault(); gshow(gi + 1, true); } if (e.key === "ArrowLeft") { e.preventDefault(); gshow(gi - 1, true); } });
+   if (gp) gp.addEventListener("click", function () { gshow(gi - 1); });
+   if (gn) gn.addEventListener("click", function () { gshow(gi + 1); });
+   gshow(0);
+  }
+
+  /* ---------- Квиз ---------- */
+  var qf = $("[data-cdw=quiz]"), qres = $("[data-cdw=qres]");
+  var quizSummary = "";
+  if (qf && qres) {
+   qf.hidden = false;
+   var qsteps = $$("fieldset", qf), qi = 0, started = false;
+   var qback = $("[data-cdw=qback]"), qnext = $("[data-cdw=qnext]"), qerr = $("[data-cdw=qerr]"), qbar = $("[data-cdw=qbar]"), qstat = $("#cdw-qstatus");
+   var val = function (n) { var c = qf.querySelector('input[name="' + n + '"]:checked'); return c ? c.value : null; };
+   var qshow = function (i) {
+    qi = i; qsteps.forEach(function (f, j) { f.hidden = j !== i; });
+    if (qback) qback.disabled = i === 0; if (qnext) qnext.textContent = i === qsteps.length - 1 ? L("Показать результат", "Ergebnis anzeigen") : L("Далее", "Weiter");
+    if (qbar) qbar.style.width = (i / qsteps.length * 100) + "%"; if (qstat) qstat.textContent = L("Вопрос ", "Frage ") + (i + 1) + L(" из ", " von ") + qsteps.length;
+    if (qerr) qerr.textContent = "";
+   };
+   qf.addEventListener("change", function () { if (!started) { started = true; track("quiz_start", {}); } if (qerr) qerr.textContent = ""; });
+   if (qback) qback.addEventListener("click", function () { if (qi > 0) { qshow(qi - 1); var f = qsteps[qi].querySelector("input"); if (f) f.focus(); } });
+   if (qnext) qnext.addEventListener("click", function () {
+    var name = qsteps[qi].querySelector("input").name;
+    if (!val(name)) { if (qerr) qerr.textContent = L("Выберите один из вариантов.", "Bitte wählen Sie eine Antwort."); return; }
+    if (qi < qsteps.length - 1) { qshow(qi + 1); var f = qsteps[qi].querySelector("input"); if (f) f.focus(); return; }
+    var dirs = DEL ? { accounting: ["Buchhaltungsassistenz", "Sachbearbeitung"], office: ["Office Management", "Sachbearbeitung"], hr: ["Personalassistenz", "Office Management"], projects: ["Projektassistenz / Projektkoordination", "Office Management"], sales: ["Office Management", "Sachbearbeitung"], other: ["Office Management", "Sachbearbeitung"] } : { accounting: ["Ассистент бухгалтера (Buchhaltungsassistenz)", "Специалист по делопроизводству (Sachbearbeitung)"], office: ["Офис-менеджер (Office Management)", "Специалист по делопроизводству (Sachbearbeitung)"], hr: ["Ассистент по персоналу (Personalassistenz)", "Офис-менеджер (Office Management)"], projects: ["Ассистент / координатор проектов (Projektassistenz)", "Офис-менеджер (Office Management)"], sales: ["Офис-менеджер (Office Management)", "Специалист по делопроизводству (Sachbearbeitung)"], other: ["Офис-менеджер (Office Management)", "Специалист по делопроизводству (Sachbearbeitung)"] };
+    var fund = val("fund"), st = val("status"), fundTxt;
+    if (fund === "voucher" || (fund === "unknown" && st === "seeking")) fundTxt = L("Стоит обсудить Bildungsgutschein. Решение принимают Jobcenter или Agentur für Arbeit — посмотрите наш гид из 6 шагов.", "Ein Bildungsgutschein kommt in Frage. Darüber entscheiden Jobcenter oder Agentur für Arbeit – sehen Sie sich unseren Leitfaden in 6 Schritten an.");
+    else if (fund === "employer" || (fund === "unknown" && st === "employed")) fundTxt = L("Возможен вариант через работодателя (Qualifizierungschancengesetz) или рассрочка.", "Möglich ist eine Förderung über den Arbeitgeber (Qualifizierungschancengesetz) oder eine Ratenzahlung.");
+    else if (fund === "self") fundTxt = L("Индивидуальная рассрочка: можно выбрать один или несколько модулей.", "Individuelle Ratenzahlung: Sie können ein oder mehrere Module wählen.");
+    else fundTxt = L("Подберём подходящий вариант на консультации.", "Die passende Option finden wir gemeinsam in der Beratung.");
+    var de = val("de"), deTxt = de === "a" ? L("Для программы нужен немецкий от B1. Обсудим на консультации, как подготовиться.", "Für das Programm ist Deutsch ab B1 nötig. In der Beratung besprechen wir, wie Sie sich vorbereiten können.") : de === "unknown" ? L("Для программы нужен немецкий от B1 — уровень можно уточнить на консультации.", "Für das Programm ist Deutsch ab B1 nötig – Ihr Niveau können wir in der Beratung einschätzen.") : L("Ваш уровень соответствует требованию: немецкий от B1. Обучение на немецком прокачает ваш профессиональный язык.", "Ihr Niveau erfüllt die Voraussetzung Deutsch ab B1. Der Unterricht auf Deutsch stärkt Ihre Fachsprache.");
+    var d = dirs[val("exp")] || dirs.other;
+    var goal = val("goal"), title = goal === "grow" ? L("Повышение квалификации в вашей сфере", "Weiterqualifizierung in Ihrem Bereich") : goal === "change" ? L("Новый старт в офисной профессии", "Neustart in einem Büroberuf") : goal === "job" ? L("Путь к работе в немецком офисе", "Ihr Weg in ein deutsches Büro") : L("Начнём с консультации", "Starten wir mit einer Beratung");
+    $("[data-cdw=qtitle]").textContent = title;
+    $("[data-cdw=qdir]").textContent = d.join(" · ");
+    $("[data-cdw=qfund]").textContent = fundTxt;
+    $("[data-cdw=qlang]").textContent = deTxt;
+    quizSummary = "Квиз: опыт=" + val("exp") + "; немецкий=" + de + "; статус=" + st + "; цель=" + goal + "; финансирование=" + fund;
+    if (qbar) qbar.style.width = "100%";
+    qf.hidden = true; qres.hidden = false; qres.focus();
+    track("quiz_complete", { experience: val("exp"), german_level: de, employment_status: st, goal: goal, funding_interest: fund });
+   });
+   var qr = $("[data-cdw=qrestart]");
+   if (qr) qr.addEventListener("click", function () { qf.reset(); qres.hidden = true; qf.hidden = false; started = false; quizSummary = ""; qshow(0); var f = qsteps[0].querySelector("input"); if (f) f.focus(); });
+   qshow(0);
+  }
+
+  /* ---------- Преподаватели и выпускники (только из конфигурации) ---------- */
+  var tl = $("[data-cdw=teachersList]"), ts = $("[data-cdw=teachers]");
+  var tlist = cfg.teachers.filter(function (t) { return t && t.name && t.photo; });
+  if (tl && ts && tlist.length) {
+   tl.innerHTML = tlist.map(function (t) { return '<article><img src="' + esc(t.photo) + '" alt="' + esc(t.name) + L(', портрет', ', Porträt') + '" width="800" height="1000" loading="lazy" decoding="async"><h3>' + esc(t.name) + '</h3><p class="cdw-role">' + esc(t.role || "") + "</p>" + (t.focus ? "<p>" + esc(t.focus) + "</p>" : "") + (t.experience ? "<p>" + esc(t.experience) + "</p>" : "") + "</article>"; }).join("");
+   ts.hidden = false;
+  }
+  var cl2 = $("[data-cdw=casesList]"), cs = $("[data-cdw=cases]");
+  var glist = cfg.graduates.filter(function (g) { return g && g.name && g.before && g.skills && g.after; });
+  if (cl2 && cs && glist.length) {
+   cl2.innerHTML = glist.map(function (g) { return '<article class="cdw-case"><h3>' + esc(g.name) + (g.role ? " · " + esc(g.role) : "") + "</h3><dl><div><dt>" + L("До обучения", "Vor der Weiterbildung") + "</dt><dd>" + esc(g.before) + "</dd></div><div><dt>" + L("Полученные навыки", "Erworbene Kompetenzen") + "</dt><dd>" + esc(g.skills) + "</dd></div><div><dt>" + L("После обучения", "Nach der Weiterbildung") + "</dt><dd>" + esc(g.after) + "</dd></div></dl></article>"; }).join("");
+   cs.hidden = false;
+  }
+
+  /* ---------- UTM (только если разрешено в конфигурации) ---------- */
+  var utm = {};
+  if (cfg.utm && cfg.utm.store) {
+   try {
+    var qs = new URLSearchParams(window.location.search);
+    ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) { if (qs.get(k)) sessionStorage.setItem("cdw_" + k, qs.get(k)); var v = sessionStorage.getItem("cdw_" + k); if (v) utm[k] = v; });
+   } catch (e) {}
+  }
+
+  /* ---------- Форма ---------- */
+  var form = $("[data-cdw=form]"), status = $("[data-cdw=status]"), submit = $("[data-cdw=submit]");
+  if (form && cfg.form.mode === "anchor" && cfg.form.anchor) {
+   form.hidden = true;
+   var go = document.createElement("a"); go.className = "cdw-btn"; go.href = cfg.form.anchor; go.textContent = L("Перейти к форме заявки", "Zum Anmeldeformular"); form.parentNode.insertBefore(go, form);
+   $$('a[href="#cdw-form"]').forEach(function (a) { a.href = cfg.form.anchor; });
+  } else if (form) {
+   var started2 = false;
+   form.addEventListener("input", function () { if (!started2) { started2 = true; track("form_start", {}); } });
+   var showErr = function (input, msg) { var e = document.getElementById(input.getAttribute("aria-describedby")); input.setAttribute("aria-invalid", msg ? "true" : "false"); if (e) e.textContent = msg || ""; };
+   var setStatus = function (cls, html) { status.className = "cdw-status " + cls; status.innerHTML = html; status.hidden = false; };
+   form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fn = form.elements.firstname, ln = form.elements.lastname, p = form.elements.phone, m = form.elements.email, c = form.elements.consent, ok = true, first = null;
+    var latin = /^[A-Za-zÀ-ÖØ-öø-ÿĀ-žẞß' .-]+$/;
+    [[fn, L("Укажите имя.", "Bitte geben Sie Ihren Vornamen an.")], [ln, L("Укажите фамилию.", "Bitte geben Sie Ihren Nachnamen an.")]].forEach(function (x) { var v = x[0].value.trim(); if (v.length < 2) { showErr(x[0], x[1]); ok = false; first = first || x[0]; } else if (!latin.test(v)) { showErr(x[0], L("Пожалуйста, латиницей, как в документах.", "Bitte in lateinischer Schrift, wie in Ihren Dokumenten.")); ok = false; first = first || x[0]; } else showErr(x[0], ""); });
+    var v2 = p.value.replace(/[\s()\/.-]/g, ""); if (!/^\+?\d{7,15}$/.test(v2)) { showErr(p, L("Укажите телефон, например +49 151 2345678.", "Bitte geben Sie eine Telefonnummer an, z. B. +49 151 2345678.")); ok = false; first = first || p; } else showErr(p, "");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim())) { showErr(m, L("Укажите корректный e-mail.", "Bitte geben Sie eine gültige E-Mail-Adresse an.")); ok = false; first = first || m; } else showErr(m, "");
+    if (!c.checked) { showErr(c, L("Нужно согласие на обработку данных.", "Bitte stimmen Sie der Datenverarbeitung zu.")); ok = false; first = first || c; } else showErr(c, "");
+    if (!ok) { first.focus(); return; }
+    if (form.elements.website.value) return; // ловушка для ботов
+    var fbl = cfg.form.fallbackUrl ? '<a href="' + esc(cfg.form.fallbackUrl) + '" target="_blank" rel="noopener">' + L('онлайн-форму', 'das Online-Formular') + '</a>' : L("онлайн-форму", "das Online-Formular");
+    var time = form.elements.time.value;
+    var url, body;
+    if (cfg.form.mode === "hubspot" && HS && HS.portalId && HS.formId) {
+     var f = function (n, v) { return { objectTypeId: "0-1", name: n, value: v }; };
+     var fields = [f("firstname", fn.value.trim()), f("lastname", ln.value.trim()), f("email", m.value.trim()), f("phone", p.value.trim()), f("datenshutz", "true")];
+     var note = [];
+     if (time && HS.timeProperty) note.push(L("Удобное время для связи: ", "Bevorzugte Rückrufzeit: ") + time);
+     if (cfg.quiz && cfg.quiz.passToForm && quizSummary) note.push(quizSummary);
+     if (note.length && HS.timeProperty) fields.push(f(HS.timeProperty, note.join("\n")));
+     for (var k in utm) fields.push(f(k, utm[k]));
+     url = "https://api-" + (HS.region || "eu1") + ".hsforms.com/submissions/v3/integration/submit/" + encodeURIComponent(HS.portalId) + "/" + encodeURIComponent(HS.formId);
+     body = { fields: fields, context: { pageUri: location.href.split("?")[0], pageName: document.title } };
+    } else if (cfg.form.mode === "webhook" && cfg.form.endpoint) {
+     url = cfg.form.endpoint;
+     body = { firstname: fn.value.trim(), lastname: ln.value.trim(), phone: p.value.trim(), email: m.value.trim(), time: time, consent: true, page: location.href.split("?")[0], submitted_at: new Date().toISOString() };
+     if (cfg.quiz && cfg.quiz.passToForm && quizSummary) body.quiz = quizSummary;
+     for (var k2 in utm) body[k2] = utm[k2];
+    } else {
+     setStatus("cdw-info", L("Онлайн-отправка заявки пока не подключена, поэтому данные <b>не отправлены</b>. Пожалуйста, запишитесь через ", "Der Online-Versand ist noch nicht eingerichtet, Ihre Daten wurden daher <b>nicht gesendet</b>. Bitte melden Sie sich über ") + fbl + L(" или позвоните: ", " an oder rufen Sie an: ") + "<a href=\"tel:+49302044859\">030 / 204 48 59</a>.");
+     return;
+    }
+    submit.disabled = true; var old = submit.innerHTML; submit.textContent = L("Отправляем…", "Wird gesendet …"); status.hidden = true;
+    var ctrl = window.AbortController ? new AbortController() : null; var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctrl ? ctrl.signal : undefined })
+     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); setStatus("cdw-ok", L("<b>Спасибо! Заявка отправлена.</b> Мы свяжемся с вами в ближайшее время.", "<b>Vielen Dank! Ihre Anfrage wurde gesendet.</b> Wir melden uns in Kürze bei Ihnen.")); form.reset(); track("generate_lead", { form_id: "cdw_consultation" }); })
+     .catch(function () { setStatus("cdw-bad", L("Не удалось отправить заявку. Попробуйте ещё раз, запишитесь через ", "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut, melden Sie sich über ") + fbl + L(" или позвоните: ", " an oder rufen Sie an: ") + "<a href=\"tel:+49302044859\">030 / 204 48 59</a>."); })
+     .then(function () { clearTimeout(to); submit.disabled = false; submit.innerHTML = old; });
+   });
+  }
+
+  /* ---------- Мобильная панель ---------- */
+  var bar = $("[data-cdw=bar]");
+  if (bar && "IntersectionObserver" in window) {
+   var vis = {};
+   var bo = new IntersectionObserver(function (es) { es.forEach(function (en) { vis[en.target.id] = en.isIntersecting; }); var any = Object.keys(vis).some(function (k) { return vis[k]; }); bar.classList.toggle("cdw-hide", any); }, { threshold: 0.05 });
+   ["cdw-hero", "cdw-form", "cdw-contacts"].forEach(function (id) { var el = document.getElementById(id); if (el) bo.observe(el); });
+  }
+ }
+ if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+
+</body></html>
